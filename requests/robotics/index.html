@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics &amp; Maintenance | Subtract Architect Studios</title>
+  <meta name="description" content="For robotics manufacturers, integrators, and operators looking for hands-on deployment and service support.">
+  <link rel="canonical" href="https://www.subtractarchitect.com/requests/robotics/">
+  <link rel="stylesheet" href="../intake.css">
+  <script src="../intake.js" defer></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Primary"><a class="brand" href="/">Subtract Architect Studios</a><a href="/#requests">Scans &amp; Services</a></nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Robotics &amp; Maintenance</h1>
+      <p>For robotics manufacturers, integrators, and operators looking for hands-on deployment and service support.</p>
+      <ul class="services">
+<li>Unit receiving, unboxing, setup, and commissioning support</li>
+<li>Manufacturer-led technician training and operator handoff</li>
+<li>On-site integration and deployment assistance</li>
+<li>Preventive maintenance, troubleshooting, and repair support within agreed scope and manufacturer procedures</li>
+</ul>
+    </div>
+    <form method="post" action="/api/inquiry" aria-label="Request robotics support">
+      <input type="hidden" name="service" value="robotics">
+      <div class="fields">
+        <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="160"></label>
+      <label>Request type <select name="topic" required><option value="">Select a request type</option><option>Unboxing and setup</option><option>Technician or operator training</option><option>Deployment and integration</option><option>Preventive maintenance</option><option>Troubleshooting and repair</option><option>Other robotics support</option></select></label>
+      <label>Tell us the unit make and model, location, and the support or manufacturer training involved. <textarea name="message" rows="5" maxlength="2500" required aria-describedby="form-note"></textarea></label>
+      <div hidden><label>Website <input name="website" autocomplete="off" tabindex="-1"></label></div>
+      <p id="form-note">Share a short overview. Leave out credentials and confidential information.</p>
+      <button>Request robotics support</button>
+      <p class="status" role="status"></p>
+    </form>
+    <p class="contact">Email <a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a></p>
+  </main>
+</body>
+</html>

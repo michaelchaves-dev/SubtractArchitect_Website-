@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulting | Subtract Architect Studios</title>
+  <meta name="description" content="Work with us on AI architecture, workflow automation, cost optimization, security planning, or team training. Tell us what you’re trying to achieve and where you need help.">
+  <link rel="canonical" href="https://www.subtractarchitect.com/requests/consulting/">
+  <link rel="stylesheet" href="../intake.css">
+  <script src="../intake.js" defer></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Primary"><a class="brand" href="/">Subtract Architect Studios</a><a href="/#requests">Scans &amp; Services</a></nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Consulting</h1>
+      <p>Work with us on AI architecture, workflow automation, cost optimization, security planning, or team training. Tell us what you’re trying to achieve and where you need help.</p>
+      
+    </div>
+    <form method="post" action="/api/inquiry" aria-label="Request consulting">
+      <input type="hidden" name="service" value="consulting">
+      <div class="fields">
+        <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="160"></label>
+      
+      <label>What outcome are you working toward? <textarea name="message" rows="5" maxlength="2500" required aria-describedby="form-note"></textarea></label>
+      <div hidden><label>Website <input name="website" autocomplete="off" tabindex="-1"></label></div>
+      <p id="form-note">Share a short overview. Leave out credentials and confidential information.</p>
+      <button>Request consulting</button>
+      <p class="status" role="status"></p>
+    </form>
+    <p class="contact">Email <a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a></p>
+  </main>
+</body>
+</html>
