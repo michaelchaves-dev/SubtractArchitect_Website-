@@ -1,9 +1,11 @@
-// Website inquiry endpoint (Vercel function). Emails each request through Resend.
-// Required env vars (Vercel > Project > Settings > Environment Variables):
-//   RESEND_API_KEY     Resend API key
-//   SAS_INQUIRY_FROM   verified sender, e.g. "Subtract Architect Studios <inquiries@subtractarchitect.com>"
-// Optional:
-//   SAS_INQUIRY_TO     where requests go (default Michael@SubtractArchitect.com)
+// Website inquiry endpoint (Vercel function). Emails each request through the
+// Hostinger mailbox over SMTP.
+// Env vars (Vercel > Project > Settings > Environment Variables):
+//   SMTP_HOST   smtp.hostinger.com        SMTP_PORT  465
+//   SMTP_USER   the sending mailbox, e.g. michael@subtractarchitect.com
+//   SMTP_PASS   that mailbox's password (entered by the owner in Vercel only)
+//   SAS_INQUIRY_TO   where requests go (default Michael@SubtractArchitect.com)
+import nodemailer from "nodemailer";
 
 const services = new Map([
   ["post-quantum-readiness", "Free Post-Quantum Readiness Scan"],
@@ -83,43 +85,39 @@ export async function POST(request) {
   if (parsed.error) return reply(parsed.error, 400);
   const d = parsed.data;
 
-  const { RESEND_API_KEY, SAS_INQUIRY_FROM, SAS_INQUIRY_TO } = process.env;
-  if (!RESEND_API_KEY || !SAS_INQUIRY_FROM) return reply(unavailable, 503);
-
-  const headers = { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" };
-  const submissionId = fields.get("submissionId");
-  if (/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(submissionId ?? "")) {
-    headers["Idempotency-Key"] = `sas-inquiry/${submissionId}`;
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SAS_INQUIRY_TO } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.error("Inquiry not sent: mail settings missing", { service: d.key });
+    return reply(unavailable, 503);
   }
-
+  const port = Number(SMTP_PORT) || 465;
+  const transport = nodemailer.createTransport({
+    host: SMTP_HOST, port, secure: port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 9000,
+  });
   try {
-    const result = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers,
-      signal: AbortSignal.timeout(9000),
-      body: JSON.stringify({
-        from: SAS_INQUIRY_FROM,
-        to: [SAS_INQUIRY_TO || defaultRecipient],
-        reply_to: d.email,
-        subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
-        text: [
-          `Request: ${d.service}`,
-          `Name: ${d.name}`,
-          `Email: ${d.email}`,
-          `Company: ${d.company || "Not provided"}`,
-          ...(d.topic ? [`Type: ${d.topic}`] : []),
-          ...d.details,
-          "",
-          d.message || "(no message)",
-          "",
-          `Sent: ${new Date().toISOString()}`,
-        ].join("\n"),
-      }),
+    await transport.sendMail({
+      from: { name: "SubtractArchitect.com website", address: SMTP_USER },
+      to: SAS_INQUIRY_TO || defaultRecipient,
+      replyTo: { name: d.name, address: d.email },
+      subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
+      text: [
+        `Request: ${d.service}`,
+        `Name: ${d.name}`,
+        `Email: ${d.email}`,
+        `Company: ${d.company || "Not provided"}`,
+        ...(d.topic ? [`Type: ${d.topic}`] : []),
+        ...d.details,
+        "",
+        d.message || "(no message)",
+        "",
+        `Sent: ${new Date().toISOString()}`,
+      ].join("\n"),
     });
-    if (result.ok) return reply("Thank you. Your request is in, and Michael will reply within 2 business days.", 200);
-    console.error("Inquiry email rejected", result.status);
-  } catch {
-    console.error("Inquiry email request failed");
+    return reply("Thank you. Your request is in, and Michael will reply within 2 business days.", 200);
+  } catch (e) {
+    console.error("Inquiry email failed", { service: d.key, code: e && e.code });
   }
   return reply(unavailable, 503);
 }
