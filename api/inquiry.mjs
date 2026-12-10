@@ -5,7 +5,11 @@
 //   SMTP_USER   the sending mailbox, e.g. michael@subtractarchitect.com
 //   SMTP_PASS   that mailbox's password (entered by the owner in Vercel only)
 //   SAS_INQUIRY_TO   where requests go (default Michael@SubtractArchitect.com)
+//   BLOB_READ_WRITE_TOKEN  set by the connected private Blob store; every request
+//                          is also saved there as a backup copy (leads/YYYY-MM-DD/)
 import nodemailer from "nodemailer";
+import { put } from "@vercel/blob";
+import { randomUUID } from "node:crypto";
 
 const services = new Map([
   ["post-quantum-readiness", "Free Post-Quantum Readiness Scan"],
@@ -36,6 +40,14 @@ const emailRe = /^[^\s@,;<>"]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 const clean = (v, max) =>
   String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
 const oneLine = (v) => v.replace(/[\r\n]+/g, " ");
+
+function withTimeout(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error("timeout"), { name: "TimeoutError" })), ms); }),
+  ]).finally(() => clearTimeout(timer));
+}
 
 function reply(message, status) {
   return new Response(message, {
@@ -85,39 +97,62 @@ export async function POST(request) {
   if (parsed.error) return reply(parsed.error, 400);
   const d = parsed.data;
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SAS_INQUIRY_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    console.error("Inquiry not sent: mail settings missing", { service: d.key });
-    return reply(unavailable, 503);
+  const received = new Date().toISOString();
+  const lead = { received, service: d.service, name: d.name, email: d.email, company: d.company,
+    type: d.topic, details: d.details, message: d.message };
+
+  // 1. Backup copy first, so a lead survives even if email fails.
+  let saved = false;
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const path = `leads/${received.slice(0, 10)}/${received.replace(/[:.]/g, "-")}-${d.key}-${randomUUID().slice(0, 8)}.json`;
+      await withTimeout(put(path, JSON.stringify(lead, null, 2),
+        { access: "private", contentType: "application/json", addRandomSuffix: false, abortSignal: AbortSignal.timeout(6000) }), 6500);
+      saved = true;
+    } catch (e) {
+      console.error("Inquiry backup failed", { service: d.key, error: e && e.name });
+    }
   }
-  const port = Number(SMTP_PORT) || 465;
-  const transport = nodemailer.createTransport({
-    host: SMTP_HOST, port, secure: port === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 9000,
-  });
-  try {
-    await transport.sendMail({
-      from: { name: "SubtractArchitect.com website", address: SMTP_USER },
-      to: SAS_INQUIRY_TO || defaultRecipient,
-      replyTo: { name: d.name, address: d.email },
-      subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
-      text: [
-        `Request: ${d.service}`,
-        `Name: ${d.name}`,
-        `Email: ${d.email}`,
-        `Company: ${d.company || "Not provided"}`,
-        ...(d.topic ? [`Type: ${d.topic}`] : []),
-        ...d.details,
-        "",
-        d.message || "(no message)",
-        "",
-        `Sent: ${new Date().toISOString()}`,
-      ].join("\n"),
+
+  // 2. Email through the Hostinger mailbox.
+  let sent = false;
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SAS_INQUIRY_TO } = process.env;
+  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    const port = Number(SMTP_PORT) || 465;
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST, port, secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 9000,
     });
+    try {
+      await transport.sendMail({
+        from: { name: "SubtractArchitect.com website", address: SMTP_USER },
+        to: SAS_INQUIRY_TO || defaultRecipient,
+        replyTo: { name: d.name, address: d.email },
+        subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
+        text: [
+          `Request: ${d.service}`,
+          `Name: ${d.name}`,
+          `Email: ${d.email}`,
+          `Company: ${d.company || "Not provided"}`,
+          ...(d.topic ? [`Type: ${d.topic}`] : []),
+          ...d.details,
+          "",
+          d.message || "(no message)",
+          "",
+          `Sent: ${received}`,
+        ].join("\n"),
+      });
+      sent = true;
+    } catch (e) {
+      console.error("Inquiry email failed", { service: d.key, code: e && e.code, saved });
+    }
+  } else {
+    console.error("Inquiry email skipped: mail settings missing", { service: d.key, saved });
+  }
+
+  if (sent || saved) {
     return reply("Thank you. Your request is in, and Michael will reply within 2 business days.", 200);
-  } catch (e) {
-    console.error("Inquiry email failed", { service: d.key, code: e && e.code });
   }
   return reply(unavailable, 503);
 }

@@ -2,6 +2,14 @@
   "name": "subtractarchitect-website",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
-  "dependencies": { "nodemailer": "10.6.1" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "nodemailer": "10.6.1"
+  },
+  "overrides": {
+    "zod": "4.6.7"
+  }
 }
