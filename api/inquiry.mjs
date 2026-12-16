@@ -1,5 +1,7 @@
 // Website inquiry endpoint (Vercel function). Emails each request through the
-// Hostinger mailbox over SMTP.
+// Hostinger mailbox over SMTP. The visitor sees success only when the email was
+// accepted by the mail server. If email fails, the request is still kept in the
+// private backup and the visitor gets an error plus a one-tap email fallback.
 // Env vars (Vercel > Project > Settings > Environment Variables):
 //   SMTP_HOST   smtp.hostinger.com        SMTP_PORT  465
 //   SMTP_USER   the sending mailbox, e.g. michael@subtractarchitect.com
@@ -18,6 +20,7 @@ const services = new Map([
   ["consulting", "Consulting"],
   ["robotics", "Robotics & Maintenance"],
   ["work-with-us", "Work With Us"],
+  ["property-protection", "Property Protection"],
 ]);
 
 // Extra fields each form may send: [field, label, maxLength, multi]
@@ -28,12 +31,13 @@ const extras = {
   "consulting": [["phone", "Phone", 40], ["interest", "Interests", 60, true], ["timeline", "Timeline", 40], ["budget", "Budget", 40]],
   "robotics": [["service_needed", "Service needed", 60, true], ["units", "Units", 200], ["location", "Location", 120], ["urgency", "Urgency", 40]],
   "work-with-us": [],
+  "property-protection": [["phone", "Phone", 40], ["role", "Role", 80]],
 };
-const needsMessage = new Set(["tri-two-evidence", "consulting", "robotics", "work-with-us"]);
+const needsMessage = new Set(["tri-two-evidence", "consulting", "robotics", "work-with-us", "property-protection"]);
 const needsCompany = new Set(["post-quantum-readiness", "tri-two-evidence", "ai-efficiency", "consulting", "robotics"]);
 
 const defaultRecipient = "Michael@SubtractArchitect.com";
-const unavailable = "The form is temporarily unavailable. Please email Michael@SubtractArchitect.com.";
+const unavailable = "We could not send that automatically. Please email it to Michael@SubtractArchitect.com.";
 const maxBodyBytes = 24_000;
 const emailRe = /^[^\s@,;<>"]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 
@@ -54,6 +58,18 @@ function reply(message, status) {
     status,
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
   });
+}
+
+function mailConfig() {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  return { host: SMTP_HOST, port: Number(SMTP_PORT) || 465, user: SMTP_USER, pass: SMTP_PASS };
+}
+
+// Health check: says whether mail and backup are configured. Never returns values.
+export function GET() {
+  const body = JSON.stringify({ mail: Boolean(mailConfig()), backup: Boolean(process.env.BLOB_READ_WRITE_TOKEN) });
+  return new Response(body, { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
 export function parse(fields) {
@@ -116,18 +132,18 @@ export async function POST(request) {
 
   // 2. Email through the Hostinger mailbox.
   let sent = false;
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SAS_INQUIRY_TO } = process.env;
-  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
-    const port = Number(SMTP_PORT) || 465;
+  const mail = mailConfig();
+  if (mail) {
+    const { host, port, user, pass } = mail;
     const transport = nodemailer.createTransport({
-      host: SMTP_HOST, port, secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      host, port, secure: port === 465,
+      auth: { user, pass },
       connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 9000,
     });
     try {
       await transport.sendMail({
-        from: { name: "SubtractArchitect.com website", address: SMTP_USER },
-        to: SAS_INQUIRY_TO || defaultRecipient,
+        from: { name: "SubtractArchitect.com website", address: user },
+        to: process.env.SAS_INQUIRY_TO || defaultRecipient,
         replyTo: { name: d.name, address: d.email },
         subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
         text: [
@@ -144,6 +160,7 @@ export async function POST(request) {
         ].join("\n"),
       });
       sent = true;
+      console.log("Inquiry emailed", { service: d.key, saved });
     } catch (e) {
       console.error("Inquiry email failed", { service: d.key, code: e && e.code, saved });
     }
@@ -151,7 +168,9 @@ export async function POST(request) {
     console.error("Inquiry email skipped: mail settings missing", { service: d.key, saved });
   }
 
-  if (sent || saved) {
+  // Success only when the email actually went out. A saved backup alone is not
+  // a delivered request, so the visitor is told to use the email fallback.
+  if (sent) {
     return reply("Thank you. Your request is in, and Michael will reply within 2 business days.", 200);
   }
   return reply(unavailable, 503);

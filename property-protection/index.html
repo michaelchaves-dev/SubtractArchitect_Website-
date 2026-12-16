@@ -569,22 +569,24 @@
             <a class="btn" href="#assessment-form" data-intent="Property assessment">Request a Property Assessment</a>
             <a class="btn ghost" href="#assessment-form" data-intent="Consultation">Schedule a Consultation</a>
           </div>
-          <p class="form-note">There is no online scheduler and no published price list on this page. A consultation request uses the same email form as an assessment request. Submitting opens a message to <a href="mailto:Michael@SubtractArchitect.com?subject=Property%20Assessment%20Request">Michael@SubtractArchitect.com</a> and copies <a href="mailto:founder@SubtractArchitect.com?subject=Property%20Assessment%20Request">founder@SubtractArchitect.com</a>. This website does not store the form or reserve a time.</p>
-          <form class="inquiry-form" id="assessment-form" action="mailto:Michael@SubtractArchitect.com" method="post" enctype="text/plain">
+          <p class="form-note">There is no online scheduler and no published price list on this page. A consultation request uses the same form as an assessment request. Your request goes straight to <a href="mailto:Michael@SubtractArchitect.com?subject=Property%20Assessment%20Request">Michael@SubtractArchitect.com</a>, and Michael replies within 2 business days.</p>
+          <form class="inquiry-form" id="assessment-form" action="/api/inquiry" method="post">
+            <input type="hidden" name="service" value="property-protection">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-row">
               <label>Name <span aria-hidden="true">*</span>
-                <input id="name" name="name" type="text" autocomplete="name" required>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
               </label>
               <label>Email <span aria-hidden="true">*</span>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
               </label>
             </div>
             <div class="form-row">
               <label>Phone <span class="optional">(optional)</span>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
               </label>
               <label>Organization <span class="optional">(optional)</span>
-                <input id="organization" name="organization" type="text" autocomplete="organization">
+                <input id="organization" name="company" type="text" autocomplete="organization" maxlength="160">
               </label>
             </div>
             <div class="form-row">
@@ -601,7 +603,7 @@
                 </select>
               </label>
               <label>Request <span aria-hidden="true">*</span>
-                <select id="requestType" name="request" required>
+                <select id="requestType" name="topic" required>
                   <option value="" selected disabled>Select a request</option>
                   <option>Property assessment</option>
                   <option>Consultation</option>
@@ -609,9 +611,9 @@
               </label>
             </div>
             <label>Message <span aria-hidden="true">*</span>
-              <textarea id="message" name="message" required maxlength="4000" placeholder="Buildings, concerns, and what you want help evaluating."></textarea>
+              <textarea id="message" name="message" required maxlength="2500" placeholder="Buildings, concerns, and what you want help evaluating."></textarea>
             </label>
-            <button class="btn" type="submit">Email this request</button>
+            <button class="btn" type="submit">Send request</button>
             <p class="form-status" id="formStatus" role="status"></p>
           </form>
           <noscript>
@@ -640,27 +642,52 @@
         requestType.value = link.getAttribute("data-intent");
       });
     });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const request = String(data.get("request") || "Property assessment");
+    const TO = "Michael@SubtractArchitect.com";
+    const button = form.querySelector('button[type="submit"]');
+    function mailtoFor(data) {
+      const request = String(data.get("topic") || "Property assessment");
       const body = [
         `Name: ${data.get("name") || ""}`,
         `Email: ${data.get("email") || ""}`,
         `Phone: ${data.get("phone") || ""}`,
-        `Organization: ${data.get("organization") || ""}`,
+        `Organization: ${data.get("company") || ""}`,
         `Role: ${data.get("role") || ""}`,
         `Request: ${request}`,
         "",
         String(data.get("message") || "")
       ].join("\n");
-      const href = `mailto:Michael@SubtractArchitect.com?cc=${encodeURIComponent("founder@SubtractArchitect.com")}&subject=${encodeURIComponent(request + " — Subtract Architect Studios")}&body=${encodeURIComponent(body)}`;
-      if (href.length > 1800) {
-        status.textContent = "This message is too long to open in an email link. Please email Michael@SubtractArchitect.com directly.";
-        return;
+      const subject = encodeURIComponent(request + " — Subtract Architect Studios");
+      const href = `mailto:${TO}?subject=${subject}&body=${encodeURIComponent(body)}`;
+      return href.length > 1900 ? `mailto:${TO}?subject=${subject}` : href;
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const data = new FormData(form);
+      const label = button.textContent;
+      button.disabled = true; button.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new URLSearchParams(data) });
+        const text = (res.headers.get("content-type") || "").startsWith("text/plain") ? await res.text() : "";
+        if (!res.ok) {
+          const err = new Error(text || `We could not send that automatically. Please email it to ${TO}.`);
+          err.fallback = res.status >= 500 || !text;
+          throw err;
+        }
+        form.reset();
+        status.textContent = text || "Thank you. Your request is in.";
+      } catch (err) {
+        status.textContent = err.message;
+        if (err.fallback !== false) {
+          const a = document.createElement("a");
+          a.href = mailtoFor(data);
+          a.textContent = " Email this request instead";
+          status.appendChild(a);
+        }
+      } finally {
+        button.disabled = false; button.textContent = label;
       }
-      status.textContent = "Your email app should open with this request. This website does not store the message or reserve a time.";
-      window.location.href = href;
     });
   </script>
 </body>

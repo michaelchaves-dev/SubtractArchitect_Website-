@@ -465,7 +465,23 @@ a{color:var(--lime)}
 
 <script>
 (function(){
+  var TO = 'Michael@SubtractArchitect.com';
   function uuid(){ try { return crypto.randomUUID(); } catch(e){ return ''; } }
+  // Builds a ready-to-send email with everything the visitor typed, used when the
+  // site cannot deliver the request itself.
+  function mailtoFor(form){
+    var data = new FormData(form), lines = [], seen = {};
+    var title = form.querySelector('input[name=service]');
+    data.forEach(function(v, k){
+      if (k === 'website' || k === 'service' || k === 'submissionId' || !String(v).trim()) return;
+      var name = k.replace(/_/g, ' ');
+      if (seen[k]) { lines[seen[k]-1] += ', ' + v; return; }
+      lines.push(name.charAt(0).toUpperCase() + name.slice(1) + ': ' + v); seen[k] = lines.length;
+    });
+    var subject = 'Website request: ' + (title ? title.value.replace(/-/g, ' ') : 'inquiry');
+    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    return href.length > 1900 ? 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) : href;
+  }
   document.querySelectorAll('form.f').forEach(function(form){
     var status = form.querySelector('.status'), btn = form.querySelector('button[type=submit]'), sid;
     form.addEventListener('input', function(){ sid = undefined; });
@@ -479,11 +495,20 @@ a{color:var(--lime)}
       try {
         var res = await fetch(form.action, { method:'POST', body: fields });
         var text = (res.headers.get('content-type') || '').indexOf('text/plain') === 0 ? await res.text() : '';
-        if (!res.ok) throw new Error(text || 'We could not send that. Please email Michael@SubtractArchitect.com.');
+        if (!res.ok) {
+          var err = new Error(text || 'We could not send that automatically. Please email it to ' + TO + '.');
+          err.fallback = res.status >= 500 || !text; throw err;
+        }
         form.reset(); sid = undefined;
         status.className = 'status ok'; status.textContent = text || 'Thank you. Your request is in.';
       } catch (err) {
         status.className = 'status err'; status.textContent = err.message;
+        if (err.fallback !== false) {
+          var a = document.createElement('a');
+          a.href = mailtoFor(form); a.textContent = ' Email this request instead';
+          a.style.textDecoration = 'underline'; a.style.color = 'inherit';
+          status.appendChild(a);
+        }
       } finally { btn.disabled = false; btn.textContent = label; }
     });
   });
