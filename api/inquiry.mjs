@@ -24,17 +24,19 @@ const services = new Map([
 ]);
 
 // Extra fields each form may send: [field, label, maxLength, multi]
+const phone = ["phone", "Phone", 40];
 const extras = {
-  "post-quantum-readiness": [["industry", "Industry", 80], ["scope", "Scope", 80, true]],
-  "tri-two-evidence": [["role", "Role", 120], ["system", "AI system", 200], ["volume", "Decisions per month", 40]],
-  "ai-efficiency": [["team_size", "Team size", 40], ["ai_spend", "Monthly AI spend", 40], ["tools", "Tools", 200]],
-  "consulting": [["phone", "Phone", 40], ["interest", "Interests", 60, true], ["timeline", "Timeline", 40], ["budget", "Budget", 40]],
-  "robotics": [["service_needed", "Service needed", 60, true], ["units", "Units", 200], ["location", "Location", 120], ["urgency", "Urgency", 40]],
-  "work-with-us": [],
-  "property-protection": [["phone", "Phone", 40], ["role", "Role", 80]],
+  "post-quantum-readiness": [phone, ["industry", "Industry", 80], ["scope", "Scope", 80, true]],
+  "tri-two-evidence": [phone, ["role", "Role", 120], ["system", "AI system", 200], ["volume", "Decisions per month", 40]],
+  "ai-efficiency": [phone, ["team_size", "Team size", 40], ["ai_spend", "Monthly AI spend", 40], ["tools", "Tools", 200]],
+  "consulting": [phone, ["interest", "Interests", 60, true], ["timeline", "Timeline", 40], ["budget", "Budget", 40]],
+  "robotics": [phone, ["service_needed", "Service needed", 60, true], ["units", "Units", 200], ["location", "Location", 120], ["urgency", "Urgency", 40]],
+  "work-with-us": [phone],
+  "property-protection": [phone, ["role", "Role", 80]],
 };
-const needsMessage = new Set(["tri-two-evidence", "consulting", "robotics", "work-with-us", "property-protection"]);
-const needsCompany = new Set(["post-quantum-readiness", "tri-two-evidence", "ai-efficiency", "consulting", "robotics"]);
+// The site has one request form: every request needs a message; company is optional.
+const needsMessage = new Set(services.keys());
+const needsCompany = new Set();
 
 const defaultRecipient = "Michael@SubtractArchitect.com";
 const unavailable = "We could not send that automatically. Please email it to Michael@SubtractArchitect.com.";

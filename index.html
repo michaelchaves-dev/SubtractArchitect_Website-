@@ -106,7 +106,7 @@ a{color:var(--lime)}
       <a href="#ai-scan" style="background:var(--bg-2);padding:18px;text-decoration:none;color:var(--ink);"><span style="font-family:var(--mono);font-size:11px;color:var(--lime);">03</span><br>AI Efficiency Scan</a>
       <a href="#consulting" style="background:var(--bg-2);padding:18px;text-decoration:none;color:var(--ink);"><span style="font-family:var(--mono);font-size:11px;color:var(--lime);">04</span><br>Consulting</a>
       <a href="#robotics" style="background:var(--bg-2);padding:18px;text-decoration:none;color:var(--ink);"><span style="font-family:var(--mono);font-size:11px;color:var(--lime);">05</span><br>Robotics &amp; Maintenance</a>
-      <a href="#work-with-us" style="background:var(--bg-2);padding:18px;text-decoration:none;color:var(--ink);"><span style="font-family:var(--mono);font-size:11px;color:var(--lime);">06</span><br>Work With Us</a>
+      <a href="#work-with-us" style="background:var(--bg-2);padding:18px;text-decoration:none;color:var(--ink);"><span style="font-family:var(--mono);font-size:11px;color:var(--lime);">06</span><br>Start a Request</a>
     </div>
   </div>
 </header>
@@ -182,33 +182,8 @@ a{color:var(--lime)}
     </div>
     <div class="panel">
       <div class="panel-head"><span>Request / PQ-Scan</span><span>Reply in 2 business days</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="post-quantum-readiness">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row">
-          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
-          <label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" required maxlength="160" autocomplete="organization"></label>
-          <label>Industry
-            <select name="industry"><option value="">Select</option><option>Financial services</option><option>Healthcare</option><option>Government / public sector</option><option>SaaS / technology</option><option>Manufacturing</option><option>Other</option></select>
-          </label>
-        </div>
-        <fieldset><legend>What should we look at?</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="scope" value="Web apps">Web apps</label>
-            <label><input type="checkbox" name="scope" value="APIs">APIs</label>
-            <label><input type="checkbox" name="scope" value="VPN / TLS">VPN / TLS</label>
-            <label><input type="checkbox" name="scope" value="Stored data">Stored data</label>
-            <label><input type="checkbox" name="scope" value="Vendors">Vendors</label>
-          </div>
-        </fieldset>
-        <label>What's driving this? <small>Optional</small><textarea name="message" maxlength="2500" placeholder="Compliance deadlines, client questions, systems in scope"></textarea></label>
-        <p class="note">Share an overview only. Leave out passwords, keys and confidential data.</p>
-        <button class="btn" type="submit">Request my free scan</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Free. Tell us which systems to look at and you get a written readiness report.</p>
+      <a class="btn" href="#work-with-us" data-need="post-quantum-readiness" style="display:inline-block;text-decoration:none;">Request my free scan</a>
     </div>
   </div>
 </section>
@@ -233,25 +208,8 @@ a{color:var(--lime)}
     </div>
     <div class="panel">
       <div class="panel-head"><span>Request / Tri-Two</span><span>Scoping call first</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="tri-two-evidence">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row">
-          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
-          <label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" required maxlength="160" autocomplete="organization"></label>
-          <label>Your role<input name="role" maxlength="120" autocomplete="organization-title"></label>
-        </div>
-        <label>Which AI system or workflow?<input name="system" maxlength="200" placeholder="e.g. claims triage, loan pre-approval, support routing"></label>
-        <label>Decisions it makes per month
-          <select name="volume"><option value="">Select</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 100,000</option><option>Over 100,000</option></select>
-        </label>
-        <label>What prompted this?<textarea name="message" required maxlength="2500" placeholder="An audit, a bad decision, a client asking for proof"></textarea></label>
-        <button class="btn" type="submit">Request an assessment</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us which AI system makes the decisions and what prompted the review.</p>
+      <a class="btn" href="#work-with-us" data-need="tri-two-evidence" style="display:inline-block;text-decoration:none;">Request an assessment</a>
     </div>
   </div>
 </section>
@@ -271,29 +229,8 @@ a{color:var(--lime)}
     </div>
     <div class="panel">
       <div class="panel-head"><span>Request / AI-Scan</span><span>Reply in 2 business days</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="ai-efficiency">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row">
-          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
-          <label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" required maxlength="160" autocomplete="organization"></label>
-          <label>Team size
-            <select name="team_size"><option value="">Select</option><option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>Over 250</option></select>
-          </label>
-        </div>
-        <div class="row">
-          <label>Monthly AI spend
-            <select name="ai_spend"><option value="">Select</option><option>Under $500</option><option>$500 to $5,000</option><option>$5,000 to $50,000</option><option>Over $50,000</option><option>Not sure</option></select>
-          </label>
-          <label>Tools you use today<input name="tools" maxlength="200" placeholder="ChatGPT, Claude, Copilot, Zapier"></label>
-        </div>
-        <label>Biggest pain point <small>Optional</small><textarea name="message" maxlength="2500"></textarea></label>
-        <button class="btn" type="submit">Request my free scan</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Free. Tell us your team size, your AI tools and roughly what you spend each month.</p>
+      <a class="btn" href="#work-with-us" data-need="ai-efficiency" style="display:inline-block;text-decoration:none;">Request my free scan</a>
     </div>
   </div>
 </section>
@@ -315,38 +252,8 @@ a{color:var(--lime)}
     </div>
     <div class="panel">
       <div class="panel-head"><span>Request / Consulting</span><span>Discovery call</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="consulting">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row">
-          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
-          <label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" required maxlength="160" autocomplete="organization"></label>
-          <label>Phone <small>Optional</small><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-        </div>
-        <fieldset><legend>Areas of interest</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="interest" value="AI architecture">AI architecture</label>
-            <label><input type="checkbox" name="interest" value="Automation">Automation</label>
-            <label><input type="checkbox" name="interest" value="Cost optimization">Cost optimization</label>
-            <label><input type="checkbox" name="interest" value="Security planning">Security planning</label>
-            <label><input type="checkbox" name="interest" value="Team training">Team training</label>
-          </div>
-        </fieldset>
-        <div class="row">
-          <label>Timeline
-            <select name="timeline"><option value="">Select</option><option>Now</option><option>Within 30 days</option><option>This quarter</option><option>Exploring</option></select>
-          </label>
-          <label>Budget range
-            <select name="budget"><option value="">Select</option><option>Under $5k</option><option>$5k to $25k</option><option>$25k to $100k</option><option>Over $100k</option><option>Not set</option></select>
-          </label>
-        </div>
-        <label>What are you trying to achieve?<textarea name="message" required maxlength="2500"></textarea></label>
-        <button class="btn" type="submit">Book a discovery call</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us what you are trying to achieve, your timeline and your budget range.</p>
+      <a class="btn" href="#work-with-us" data-need="consulting" style="display:inline-block;text-decoration:none;">Book a discovery call</a>
     </div>
   </div>
 </section>
@@ -367,39 +274,8 @@ a{color:var(--lime)}
     </div>
     <div class="panel">
       <div class="panel-head"><span>Request / Robotics</span><span>Field team</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="robotics">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row">
-          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
-          <label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" required maxlength="160" autocomplete="organization"></label>
-          <label>I am a
-            <select name="topic" required><option value="">Select</option><option>Manufacturer</option><option>Integrator</option><option>Operator</option><option>Other</option></select>
-          </label>
-        </div>
-        <fieldset><legend>Service needed</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="service_needed" value="Unboxing / setup">Unboxing / setup</label>
-            <label><input type="checkbox" name="service_needed" value="Training">Training</label>
-            <label><input type="checkbox" name="service_needed" value="Integration">Integration</label>
-            <label><input type="checkbox" name="service_needed" value="Maintenance">Maintenance</label>
-            <label><input type="checkbox" name="service_needed" value="Repair">Repair</label>
-          </div>
-        </fieldset>
-        <div class="row">
-          <label>Make, model and unit count<input name="units" maxlength="200"></label>
-          <label>Site location<input name="location" maxlength="120" placeholder="City, state"></label>
-        </div>
-        <label>Urgency
-          <select name="urgency"><option value="">Select</option><option>Unit down now</option><option>Within a week</option><option>Planned work</option></select>
-        </label>
-        <label>Details<textarea name="message" required maxlength="2500"></textarea></label>
-        <button class="btn" type="submit">Request field support</button>
-        <p class="status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us the make, model, unit count, site location and how urgent it is.</p>
+      <a class="btn" href="#work-with-us" data-need="robotics" style="display:inline-block;text-decoration:none;">Request field support</a>
     </div>
   </div>
 </section>
@@ -409,32 +285,42 @@ a{color:var(--lime)}
     <div>
       <p class="num" aria-hidden="true">06</p>
       <p class="eyebrow">Contact</p>
-      <h2>Work With Us</h2>
-      <p class="lede">Service requests, questions and partnerships. Tell us what you need and Michael will reply personally.</p>
+      <h2>Start a Request</h2>
+      <p class="lede">One form for everything: free scans, assessments, consulting, field support, property protection, questions and partnerships. Michael reads every request and replies personally within 2 business days.</p>
       <ul class="points">
-        <li><span><b>Service requests.</b> Anything not covered above.</span></li>
-        <li><span><b>Questions.</b> About our methods, pricing or fit.</span></li>
-        <li><span><b>Partnerships.</b> Referral, reseller and technology partners.</span></li>
+        <li><span><b>Pick what you need.</b> The list covers every service on this site.</span></li>
+        <li><span><b>Tell us the basics.</b> Systems, team, budget, timeline or site details all help.</span></li>
+        <li><span><b>Get a reply.</b> Straight from Michael, not an autoresponder.</span></li>
       </ul>
       <p style="margin:28px 0 0;color:var(--ink-2);font-size:15px;"><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a> &middot; <a href="tel:+16172300760">617-230-0760</a></p>
     </div>
     <div class="panel">
-      <div class="panel-head"><span>Request / General</span><span>Every message is read</span></div>
-      <form class="f" action="/api/inquiry" method="post">
-        <input type="hidden" name="service" value="work-with-us">
+      <div class="panel-head"><span>Request</span><span>Reply in 2 business days</span></div>
+      <form class="f" id="request" action="/api/inquiry" method="post">
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label>What do you need?
+          <select name="service" id="need" required>
+            <option value="">Select</option>
+            <option value="post-quantum-readiness">Free Post-Quantum Readiness Scan</option>
+            <option value="tri-two-evidence">Tri-Two Evidence Assessment</option>
+            <option value="ai-efficiency">Free AI Efficiency Scan</option>
+            <option value="consulting">Consulting</option>
+            <option value="robotics">Robotics &amp; Maintenance</option>
+            <option value="property-protection">Property Protection assessment or consultation</option>
+            <option value="work-with-us">Question, partnership or something else</option>
+          </select>
+        </label>
         <div class="row">
           <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
           <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
         </div>
         <div class="row">
           <label>Company <small>Optional</small><input name="company" maxlength="160" autocomplete="organization"></label>
-          <label>Reason
-            <select name="topic" required><option value="">Select</option><option>Service request</option><option>Question</option><option>Partnership</option></select>
-          </label>
+          <label>Phone <small>Optional</small><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
         </div>
-        <label>Message<textarea name="message" required maxlength="2500"></textarea></label>
-        <button class="btn" type="submit">Send message</button>
+        <label>Details<textarea name="message" id="details" required maxlength="2500" placeholder="What you need and any details that help"></textarea></label>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Share an overview only. Leave out passwords, keys and confidential data.</p>
+        <button class="btn" type="submit">Send request</button>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -471,16 +357,34 @@ a{color:var(--lime)}
   // site cannot deliver the request itself.
   function mailtoFor(form){
     var data = new FormData(form), lines = [], seen = {};
-    var title = form.querySelector('input[name=service]');
+    var title = form.querySelector('[name=service]');
     data.forEach(function(v, k){
       if (k === 'website' || k === 'service' || k === 'submissionId' || !String(v).trim()) return;
       var name = k.replace(/_/g, ' ');
       if (seen[k]) { lines[seen[k]-1] += ', ' + v; return; }
       lines.push(name.charAt(0).toUpperCase() + name.slice(1) + ': ' + v); seen[k] = lines.length;
     });
-    var subject = 'Website request: ' + (title ? title.value.replace(/-/g, ' ') : 'inquiry');
+    var subject = 'Website request: ' + (title && title.selectedIndex > 0 ? title.options[title.selectedIndex].text : (title && title.value ? title.value.replace(/-/g, ' ') : 'inquiry'));
     var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     return href.length > 1900 ? 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) : href;
+  }
+  var need = document.getElementById('need'), details = document.getElementById('details');
+  var hints = {
+    'post-quantum-readiness': 'Systems in scope (web apps, APIs, VPN/TLS, stored data, vendors), your industry and what is driving this',
+    'tri-two-evidence': 'Which AI system or workflow, decisions per month, your role and what prompted this',
+    'ai-efficiency': 'Team size, monthly AI spend, tools you use today and your biggest pain point',
+    'consulting': 'What you are trying to achieve, areas of interest, timeline and budget range',
+    'robotics': 'Manufacturer, integrator or operator; make, model and unit count; site location; urgency',
+    'property-protection': 'Your role, the buildings and your concerns, and whether you want an assessment or a consultation',
+    'work-with-us': 'Your question, partnership idea or request'
+  };
+  function setNeed(v){ if (!need || !v || !hints[v]) return; need.value = v; details.placeholder = hints[v]; }
+  if (need) {
+    need.addEventListener('change', function(){ details.placeholder = hints[need.value] || 'What you need and any details that help'; });
+    try { setNeed(new URLSearchParams(location.search).get('need')); } catch(e){}
+    document.querySelectorAll('[data-need]').forEach(function(a){
+      a.addEventListener('click', function(){ setNeed(a.getAttribute('data-need')); setTimeout(function(){ need.focus({preventScroll:true}); }, 400); });
+    });
   }
   document.querySelectorAll('form.f').forEach(function(form){
     var status = form.querySelector('.status'), btn = form.querySelector('button[type=submit]'), sid;
