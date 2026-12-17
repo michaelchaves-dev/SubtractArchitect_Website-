@@ -1,8 +1,11 @@
-// Website inquiry endpoint (Vercel function). Emails each request through the
-// Hostinger mailbox over SMTP. The visitor sees success only when the email was
+// Website inquiry endpoint (Vercel function). Emails each request from the
+// Hostinger mailbox, through the Hostinger Mail API when HOSTINGER_MAIL_TOKEN is
+// set (a token scoped to that one mailbox, no password needed), else over SMTP. The visitor sees success only when the email was
 // accepted by the mail server. If email fails, the request is still kept in the
 // private backup and the visitor gets an error plus a one-tap email fallback.
 // Env vars (Vercel > Project > Settings > Environment Variables):
+//   HOSTINGER_MAIL_TOKEN   Mail API token scoped to the sending mailbox (preferred)
+//   HOSTINGER_MAILBOX_ID   that mailbox's resource ID (AC...)
 //   SMTP_HOST   smtp.hostinger.com        SMTP_PORT  465
 //   SMTP_USER   the sending mailbox, e.g. michael@subtractarchitect.com
 //   SMTP_PASS   that mailbox's password (entered by the owner in Vercel only)
@@ -62,6 +65,13 @@ function reply(message, status) {
   });
 }
 
+const mailApiBase = "https://api.mail.hostinger.com/api/v1";
+function mailApiConfig() {
+  const { HOSTINGER_MAIL_TOKEN, HOSTINGER_MAILBOX_ID } = process.env;
+  if (!HOSTINGER_MAIL_TOKEN || !/^[A-Za-z0-9]+$/.test(HOSTINGER_MAILBOX_ID || "")) return null;
+  return { token: HOSTINGER_MAIL_TOKEN, mailbox: HOSTINGER_MAILBOX_ID };
+}
+
 function mailConfig() {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
@@ -70,7 +80,7 @@ function mailConfig() {
 
 // Health check: says whether mail and backup are configured. Never returns values.
 export function GET() {
-  const body = JSON.stringify({ mail: Boolean(mailConfig()), backup: Boolean(process.env.BLOB_READ_WRITE_TOKEN) });
+  const body = JSON.stringify({ mail: Boolean(mailApiConfig() || mailConfig()), backup: Boolean(process.env.BLOB_READ_WRITE_TOKEN) });
   return new Response(body, { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
@@ -133,9 +143,44 @@ export async function POST(request) {
   }
 
   // 2. Email through the Hostinger mailbox.
+  const to = process.env.SAS_INQUIRY_TO || defaultRecipient;
+  const subject = `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160);
+  const text = [
+    `Request: ${d.service}`,
+    `Name: ${d.name}`,
+    `Email: ${d.email}  (reply to this address)`,
+    `Company: ${d.company || "Not provided"}`,
+    ...(d.topic ? [`Type: ${d.topic}`] : []),
+    ...d.details,
+    "",
+    d.message || "(no message)",
+    "",
+    `Sent: ${received}`,
+  ].join("\n");
   let sent = false;
+  const api = mailApiConfig();
   const mail = mailConfig();
-  if (mail) {
+  if (api) {
+    try {
+      const res = await fetch(`${mailApiBase}/mailboxes/${api.mailbox}/send`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${api.token}`, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ to: [to], displayName: "SubtractArchitect.com website", subject, text }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (res.ok) {
+        sent = true;
+        console.log("Inquiry emailed", { service: d.key, via: "mail-api", saved });
+      } else {
+        let code = "";
+        try { code = (await res.json())?.error?.code || ""; } catch {}
+        console.error("Inquiry email failed", { service: d.key, via: "mail-api", status: res.status, code, saved });
+      }
+    } catch (e) {
+      console.error("Inquiry email failed", { service: d.key, via: "mail-api", error: e && e.name, saved });
+    }
+  }
+  if (!sent && mail) {
     const { host, port, user, pass } = mail;
     const transport = nodemailer.createTransport({
       host, port, secure: port === 465,
@@ -145,28 +190,18 @@ export async function POST(request) {
     try {
       await transport.sendMail({
         from: { name: "SubtractArchitect.com website", address: user },
-        to: process.env.SAS_INQUIRY_TO || defaultRecipient,
+        to,
         replyTo: { name: d.name, address: d.email },
-        subject: `Website request: ${d.service} (${d.company || d.name})`.slice(0, 160),
-        text: [
-          `Request: ${d.service}`,
-          `Name: ${d.name}`,
-          `Email: ${d.email}`,
-          `Company: ${d.company || "Not provided"}`,
-          ...(d.topic ? [`Type: ${d.topic}`] : []),
-          ...d.details,
-          "",
-          d.message || "(no message)",
-          "",
-          `Sent: ${received}`,
-        ].join("\n"),
+        subject,
+        text,
       });
       sent = true;
-      console.log("Inquiry emailed", { service: d.key, saved });
+      console.log("Inquiry emailed", { service: d.key, via: "smtp", saved });
     } catch (e) {
-      console.error("Inquiry email failed", { service: d.key, code: e && e.code, saved });
+      console.error("Inquiry email failed", { service: d.key, via: "smtp", code: e && e.code, saved });
     }
-  } else {
+  }
+  if (!api && !mail) {
     console.error("Inquiry email skipped: mail settings missing", { service: d.key, saved });
   }
 
