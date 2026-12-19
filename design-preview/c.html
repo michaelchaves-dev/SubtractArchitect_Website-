@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtract Architect Studios: Daylight preview</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="AI architecture, post-quantum readiness, decision evidence and robotics field support from Concord, New Hampshire. Start with a free scan.">
+<meta name="theme-color" content="#0b1324">
+<link rel="canonical" href="https://www.subtractarchitect.com/">
+<meta property="og:title" content="Subtract Architect Studios: Intelligence by subtraction">
+<meta property="og:description" content="AI architecture, post-quantum readiness, decision evidence and robotics field support. Start with a free scan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.subtractarchitect.com/">
+<meta property="og:image" content="https://www.subtractarchitect.com/media/sa-brand-intro-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://www.subtractarchitect.com/#org","name":"Subtract Architect Studios","url":"https://www.subtractarchitect.com/","email":"Michael@SubtractArchitect.com","telephone":"+1-617-230-0760","slogan":"Intelligence by subtraction","address":{"@type":"PostalAddress","addressLocality":"Concord","addressRegion":"NH","addressCountry":"US"},"founder":{"@type":"Person","name":"Michael F. Chaves"}},
+{"@type":"WebSite","name":"Subtract Architect Studios","url":"https://www.subtractarchitect.com/","publisher":{"@id":"https://www.subtractarchitect.com/#org"}}
+]}
+</script>
+<style>
+:root{
+  --bg:#f6f8fb;--bg-2:#ffffff;--bg-3:#eef2f8;--ink:#0b1324;--ink-2:#3d4a63;--muted:#66738b;
+  --line:rgba(11,19,36,.08);--line-2:rgba(11,19,36,.15);
+  --lime:#2348ff;--acc-rgb:35,72,255;--sec-rgb:0,179,164;--blue:#00b3a4;--on-acc:#ffffff;
+  --lime-dim:rgba(35,72,255,.10);--blue-dim:rgba(0,179,164,.12);--warn:#b86e00;--bad:#d23c3c;--warn-rgb:184,110,0;--bad-rgb:210,60,60;
+  --panel:#ffffff;--field:#f8fafc;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:var(--sans);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+#globe{--g-land:#9fb8ff;--g-grid:#3555b8;--g-arc:#4de0d2;--g-node:#ffffff;--g-glow:rgba(35,72,255,.28);--g-rim:#6f8cff;--g-body:rgba(35,72,255,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 25%,transparent 78%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+a{color:var(--lime)}
+::selection{background:var(--lime);color:var(--on-acc)}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.skip{position:absolute;left:12px;top:-60px;background:var(--lime);color:var(--on-acc);padding:10px 14px;z-index:90;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate3d(-4%,0,0)}50%{transform:translate3d(4%,5%,0)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes scan{0%{top:-15%}100%{top:115%}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.mark{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-family:var(--mono);font-weight:700;font-size:18px}
+.bname{font-weight:600;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bname span{color:var(--muted);font-weight:400}
+.links{display:flex;align-items:center;gap:22px}.links a{color:var(--ink-2);text-decoration:none;font-size:14px}
+.links .cta{font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap;color:var(--on-acc)}
+@media (max-width:860px){.hide-md{display:none}}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}.term-bar span{margin-left:8px}
+.term-body{font-family:var(--mono);font-size:12.5px;line-height:1.9;padding:14px 18px;color:var(--ink-2);overflow-x:auto;white-space:nowrap}
+.term .m{color:var(--muted)}.term .ok{color:var(--lime)}.term .wa{color:var(--warn)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--lime);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.hero > div, .hero-copy{animation:rise .8s ease both}
+
+body::after{display:none}
+body::before{opacity:.5}
+.band{position:relative;z-index:1;background:radial-gradient(900px 500px at 80% 30%,rgba(35,72,255,.35),transparent 60%),linear-gradient(180deg,#0b1324,#0d1830);color:#f3f6ff}
+.band .wrap{--ink:#f3f6ff;--ink-2:#b8c4dd;--muted:#8796b4;--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.2)}
+.bar{position:sticky;top:0;z-index:50;background:rgba(11,19,36,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{--ink:#f3f6ff;--ink-2:#c3cde2;--muted:#8796b4}
+.mark{background:#fff;color:#0b1324}
+.cta{background:var(--lime);color:#fff}
+.hero{display:grid;gap:20px;align-items:center;padding:56px 0 64px}
+@media(min-width:980px){.hero{grid-template-columns:1.05fr .95fr;padding:80px 0 88px}}
+.pill{display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:600;color:#c3cde2;margin:0 0 24px}
+.pill i{width:7px;height:7px;border-radius:50%;background:#4de0d2;animation:pulse 2.4s ease-in-out infinite}
+h1{font-family:var(--sans);font-weight:650;font-size:clamp(40px,6vw,74px);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:14ch;color:#fff}
+h1 em{font-style:normal;color:#8fa6ff}
+.lede-h{font-size:clamp(17px,1.9vw,20px);color:#b8c4dd;max-width:54ch;margin:24px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.b1{text-decoration:none;color:#fff;background:var(--lime);padding:15px 22px;border-radius:10px;font-weight:700;box-shadow:0 14px 40px rgba(35,72,255,.4)}
+.b2{text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.28);padding:15px 22px;border-radius:10px;font-weight:600}
+.stage{position:relative;width:min(580px,100%);aspect-ratio:1;justify-self:center}
+.stage #globe{position:absolute;inset:0;width:100%;height:100%}
+.term{margin-top:40px;max-width:600px;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;background:rgba(5,10,22,.6);color:#c3cde2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;position:relative;z-index:2;margin-top:-44px;padding-bottom:64px}
+.card{position:relative;display:grid;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;box-shadow:0 18px 40px -24px rgba(11,19,36,.35);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 24px 50px -24px rgba(35,72,255,.45)}
+.card b{font-weight:650;font-size:15.5px;padding-right:18px}.card span{font-size:13px;color:var(--muted)}
+.card .go{position:absolute;right:16px;top:16px;color:var(--lime)}
+.num{display:none}
+.eyebrow{font-family:var(--sans);letter-spacing:.02em;text-transform:none;font-size:14px;font-weight:650}
+.svc{background:var(--bg-2)}.svc:nth-of-type(even){background:var(--bg)}
+.svc h2{font-weight:650;letter-spacing:-.03em}
+.tag{font-family:var(--sans);letter-spacing:.04em}
+.ticker{background:#0b1324}.ticker span{color:#b8c4dd;font-family:var(--sans);letter-spacing:.06em}.ticker span::before{color:#4de0d2}
+.panel{box-shadow:0 30px 80px -40px rgba(11,19,36,.35)}
+.panel::after{display:none}
+.f input,.f select,.f textarea{background:var(--field)}
+footer{background:#0b1324!important;color:#8796b4!important}
+footer .wrap{--ink:#f3f6ff;--ink-2:#c3cde2;--muted:#8796b4}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="band">
+  <div class="bar ">
+    <nav class="wrap nav" aria-label="Primary">
+      <a href="#top" class="brand"><span class="mark" aria-hidden="true">&minus;</span><span class="bname">Subtract Architect <span>Studios</span></span></a>
+      <span class="links">
+        <a href="#pq-scan" class="hide-md">Services</a>
+        <a href="library/" class="hide-sm">Systems Library</a>
+        <a href="#work-with-us" class="cta">Start a request</a>
+      </span>
+    </nav>
+  </div>
+  <div id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="pill"><i></i>Concord, New Hampshire &middot; Intelligence by Subtraction</p>
+        <h1>Remove what costs you. <em>Keep what works.</em></h1>
+        <p class="lede-h">We design AI systems that cost less to run, are safer to trust and are easier to prove. Every engagement starts with a scan and a written report, so you see the evidence before you spend anything.</p>
+        <div class="btns"><a class="b1" href="#ai-scan">Get a free scan</a><a class="b2" href="https://calendly.com/michaelfchaves/15-min-compliance-scan" target="_blank" rel="noopener noreferrer">Book a 15-minute fit call</a></div>
+        <div class="term" aria-label="Sample scan output">
+      <div class="term-bar"><i></i><i></i><i></i><span>sas scan</span></div>
+      <div class="term-body"><span class="m">$</span> sas scan --target your-stack<br>
+      <span class="ok">&#10003;</span> crypto inventory&nbsp;&nbsp; <span class="m">RSA-2048 &rarr; ML-KEM path mapped</span><br>
+      <span class="ok">&#10003;</span> model routing&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="m">spend reduction identified</span><br>
+      <span class="wa">&#9650;</span> decisions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="m">yes / no / escalate &middot; evidence trail</span><br>
+      <span class="m">report ready</span> <span class="cur"></span></div>
+    </div>
+      </div>
+      <div class="stage"><canvas id="globe" aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+  </div>
+  <div class="wrap"><div class="cards"><a class="card" href="#pq-scan"><b>Post-Quantum Readiness Scan</b><span>Free · NIST ML-KEM and ML-DSA</span><span class="go" aria-hidden="true">&rarr;</span></a><a class="card" href="#tri-two"><b>Tri-Two Evidence Assessment</b><span>Yes / no / escalate, with proof</span><span class="go" aria-hidden="true">&rarr;</span></a><a class="card" href="#ai-scan"><b>AI Efficiency Scan</b><span>Free · spend and routing review</span><span class="go" aria-hidden="true">&rarr;</span></a><a class="card" href="#consulting"><b>Consulting</b><span>Architecture, security, training</span><span class="go" aria-hidden="true">&rarr;</span></a><a class="card" href="#robotics"><b>Robotics &amp; Maintenance</b><span>New England field support</span><span class="go" aria-hidden="true">&rarr;</span></a><a class="card" href="#work-with-us"><b>Start a Request</b><span>One form, a personal reply</span><span class="go" aria-hidden="true">&rarr;</span></a></div></div>
+</header>
+
+<style>
+@media (max-width:640px){.hide-sm{display:none}}
+.ticker{position:relative;z-index:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg-2)}
+.ticker div{display:flex;width:max-content;animation:ticker 40s linear infinite}
+.ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding:14px 22px;white-space:nowrap}
+.ticker span::before{content:"\25C6";color:var(--lime);margin-right:22px;font-size:9px;vertical-align:2px}
+.svc{position:relative;padding:96px 0;border-top:1px solid var(--line)}
+.svc-grid{display:grid;gap:40px;align-items:start}
+@media (min-width:980px){.svc-grid{grid-template-columns:1fr 1.05fr;gap:72px}.svc-grid>div:first-child{position:sticky;top:110px}}
+.num{font-family:var(--mono);font-size:clamp(64px,10vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(var(--acc-rgb),.35);margin:0 0 8px;letter-spacing:-.04em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";flex:0 0 56px;height:1px;background:linear-gradient(90deg,var(--lime),transparent)}
+.svc h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px}
+.lede{color:var(--ink-2);font-size:18px;margin:0 0 28px;max-width:52ch}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid rgba(var(--acc-rgb),.4);color:var(--lime);margin-left:10px;vertical-align:middle}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:26px 1fr;gap:8px;color:var(--ink-2)}
+.points li::before{content:"\2192";font-family:var(--mono);color:var(--lime)}
+.points b{color:var(--ink);font-weight:600}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:28px;overflow:hidden;box-shadow:0 40px 100px -50px rgba(var(--acc-rgb),.25)}
+@media (max-width:480px){.panel{padding:20px}}
+.panel::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(140deg,var(--lime),transparent 30%,transparent 70%,var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6}
+.panel::after{content:"";position:absolute;left:0;right:0;height:70px;background:linear-gradient(180deg,transparent,rgba(var(--acc-rgb),.07),transparent);animation:scan 8s linear infinite;pointer-events:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;padding-bottom:14px;border-bottom:1px dashed var(--line-2)}
+.panel-head span:last-child{color:var(--lime)}
+.f{display:grid;gap:16px;position:relative;z-index:1}
+.row{display:grid;gap:16px}
+@media (min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.f label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.f label small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--lime) 50%),linear-gradient(135deg,var(--lime) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-dim)}
+.f fieldset{border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;margin:0}
+.f legend{font-size:13px;font-weight:600;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--lime)}
+.chips label:has(input:checked){border-color:var(--lime);color:var(--ink);background:var(--lime-dim)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;color:var(--on-acc);background:var(--lime);padding:15px 20px;border-radius:10px;box-shadow:0 12px 36px rgba(var(--acc-rgb),.2);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 44px rgba(var(--acc-rgb),.3)}
+.btn:disabled{opacity:.6;cursor:wait}
+.note{font-size:12px;color:var(--muted);margin:0}
+.status{font-size:14px;margin:0;min-height:1em;color:var(--ink-2)}
+.status.ok{color:var(--lime)}.status.err{color:var(--bad)}
+</style>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Post-quantum readiness</span><span>NIST ML-KEM &amp; ML-DSA</span><span>Tri-Two decision evidence</span><span>Model routing</span><span>AI cost reduction</span><span>Agent security</span><span>Robotics field support</span><span>New England service area</span>
+  <span>Post-quantum readiness</span><span>NIST ML-KEM &amp; ML-DSA</span><span>Tri-Two decision evidence</span><span>Model routing</span><span>AI cost reduction</span><span>Agent security</span><span>Robotics field support</span><span>New England service area</span>
+</div></div>
+
+<main id="main">
+
+<section id="pq-scan" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">01</p>
+      <p class="eyebrow">Post-Quantum</p>
+      <h2>Free Post-Quantum Readiness Scan <span class="tag">Free</span></h2>
+      <p class="lede">Find where your encryption will need to change before quantum computers can break today's public-key cryptography, measured against the NIST post-quantum standards.</p>
+      <ul class="points">
+        <li><span><b>Crypto inventory.</b> Where RSA, ECC and older key exchange sit across your apps, APIs and vendors.</span></li>
+        <li><span><b>Exposure ranking.</b> Which long-lived data is at risk from "harvest now, decrypt later".</span></li>
+        <li><span><b>Gap report.</b> A plain-language migration path to ML-KEM and ML-DSA. A readiness report, never a certification.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request / PQ-Scan</span><span>Reply in 2 business days</span></div>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Free. Tell us which systems to look at and you get a written readiness report.</p>
+      <a class="btn" href="#work-with-us" data-need="post-quantum-readiness" style="display:inline-block;text-decoration:none;">Request my free scan</a>
+    </div>
+  </div>
+</section>
+
+<section id="tri-two" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">02</p>
+      <p class="eyebrow">Decision Evidence</p>
+      <h2>Tri-Two Evidence Assessment</h2>
+      <p class="lede">Tri-Two is our method for checking how your AI decides. Every automated call should land in one of three lanes, with the evidence to back it.</p>
+      <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 28px;max-width:440px;font-family:var(--mono);font-size:12px;text-align:center;">
+        <div style="border:1px solid rgba(var(--acc-rgb),.45);color:var(--lime);border-radius:10px;padding:12px;">YES</div>
+        <div style="border:1px solid rgba(var(--bad-rgb),.45);color:var(--bad);border-radius:10px;padding:12px;">NO</div>
+        <div style="border:1px solid rgba(var(--warn-rgb),.45);color:var(--warn);border-radius:10px;padding:12px;">ESCALATE</div>
+      </div>
+      <ul class="points">
+        <li><span><b>Decision map.</b> Where your AI approves, denies or guesses today.</span></li>
+        <li><span><b>Escalation design.</b> Clear points where a person reviews the call, and how the system learns from that review.</span></li>
+        <li><span><b>Evidence trail.</b> Records an auditor or a client can follow.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request / Tri-Two</span><span>Scoping call first</span></div>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us which AI system makes the decisions and what prompted the review.</p>
+      <a class="btn" href="#work-with-us" data-need="tri-two-evidence" style="display:inline-block;text-decoration:none;">Request an assessment</a>
+    </div>
+  </div>
+</section>
+
+<section id="ai-scan" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">03</p>
+      <p class="eyebrow">Efficiency</p>
+      <h2>Free AI Efficiency Scan <span class="tag">Free</span></h2>
+      <p class="lede">Most teams overpay for AI. We review how you use models and tools today and show where the money and the hours go.</p>
+      <ul class="points">
+        <li><span><b>Spend review.</b> Model choice, token use and subscriptions you no longer need.</span></li>
+        <li><span><b>Routing plan.</b> Each task sent to the cheapest model that does it well.</span></li>
+        <li><span><b>Automation gaps.</b> Manual steps that cost your staff hours every week.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request / AI-Scan</span><span>Reply in 2 business days</span></div>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Free. Tell us your team size, your AI tools and roughly what you spend each month.</p>
+      <a class="btn" href="#work-with-us" data-need="ai-efficiency" style="display:inline-block;text-decoration:none;">Request my free scan</a>
+    </div>
+  </div>
+</section>
+
+<section id="consulting" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">04</p>
+      <p class="eyebrow">Advisory</p>
+      <h2>Consulting</h2>
+      <p class="lede">Senior help to design, secure and run AI systems, from a one-week review to an ongoing partnership.</p>
+      <ul class="points">
+        <li><span><b>AI architecture.</b> Systems built to scale and easy to change.</span></li>
+        <li><span><b>Automation.</b> Workflows that remove manual work without adding risk.</span></li>
+        <li><span><b>Cost optimization.</b> Lower model and infrastructure bills.</span></li>
+        <li><span><b>Security planning.</b> Threat models, access control and agent safety.</span></li>
+        <li><span><b>Team training.</b> Hands-on sessions so your staff can run it themselves.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request / Consulting</span><span>Discovery call</span></div>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us what you are trying to achieve, your timeline and your budget range.</p>
+      <a class="btn" href="#work-with-us" data-need="consulting" style="display:inline-block;text-decoration:none;">Book a discovery call</a>
+    </div>
+  </div>
+</section>
+
+<section id="robotics" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">05</p>
+      <p class="eyebrow">Field Support</p>
+      <h2>Robotics &amp; Maintenance</h2>
+      <p class="lede">Hands-on support for manufacturers, integrators and operators, from the crate to daily operation.</p>
+      <ul class="points">
+        <li><span><b>Unboxing and setup.</b> Units received, installed, powered and commissioned.</span></li>
+        <li><span><b>Manufacturer-led training.</b> Technicians and operators trained to the maker's procedures.</span></li>
+        <li><span><b>Integration.</b> Robots connected to your systems and workflows on site.</span></li>
+        <li><span><b>Maintenance and repair.</b> Preventive service and troubleshooting within agreed scope.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request / Robotics</span><span>Field team</span></div>
+      <p class="lede" style="margin:0 0 22px;font-size:15px;">Tell us the make, model, unit count, site location and how urgent it is.</p>
+      <a class="btn" href="#work-with-us" data-need="robotics" style="display:inline-block;text-decoration:none;">Request field support</a>
+    </div>
+  </div>
+</section>
+
+<section id="work-with-us" class="svc">
+  <div class="wrap svc-grid">
+    <div>
+      <p class="num" aria-hidden="true">06</p>
+      <p class="eyebrow">Contact</p>
+      <h2>How can we help you today to save time and money tomorrow?</h2>
+      <p class="lede">One form for everything: free scans, assessments, consulting, field support, property protection, questions and partnerships. Michael reads every request and replies personally within 2 business days.</p>
+      <ul class="points">
+        <li><span><b>Pick what you need.</b> The list covers every service on this site.</span></li>
+        <li><span><b>Tell us the basics.</b> Systems, team, budget, timeline or site details all help.</span></li>
+        <li><span><b>Get a reply.</b> Straight from Michael, not an autoresponder.</span></li>
+      </ul>
+      <p style="margin:28px 0 0;color:var(--ink-2);font-size:15px;"><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a> &middot; <a href="tel:+16172300760">617-230-0760</a></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>Request</span><span>Reply in 2 business days</span></div>
+      <form class="f" id="request" action="/api/inquiry" method="post">
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label>I'm interested in
+          <select name="service" id="need" required>
+            <option value="">Select</option>
+            <option value="post-quantum-readiness">Free Post-Quantum Readiness Scan</option>
+            <option value="tri-two-evidence">Tri-Two Evidence Assessment</option>
+            <option value="ai-efficiency">Free AI Efficiency Scan</option>
+            <option value="consulting">Consulting</option>
+            <option value="robotics">Robotics &amp; Maintenance</option>
+            <option value="property-protection">Property Protection assessment or consultation</option>
+            <option value="work-with-us">Question, partnership or something else</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Company <small>Optional</small><input name="company" maxlength="160" autocomplete="organization"></label>
+          <label>Phone <small>Optional</small><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+        </div>
+        <label>Details<textarea name="message" id="details" required maxlength="2500" placeholder="What you need and any details that help"></textarea></label>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Share an overview only. Leave out passwords, keys and confidential data.</p>
+        <button class="btn" type="submit">Send request</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="position:relative;z-index:1;border-top:1px solid var(--line);padding:48px 0 64px;background:var(--bg-2);">
+  <div class="wrap" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));color:var(--muted);font-size:14px;">
+    <div>
+      <div style="font-family:var(--serif);font-size:20px;color:var(--ink);">Subtract Architect Studios</div>
+      <div style="color:var(--lime);font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-top:6px;">INTELLIGENCE BY SUBTRACTION</div>
+      <div style="margin-top:10px;">Concord, New Hampshire</div>
+    </div>
+    <div style="display:grid;gap:6px;">
+      <a href="library/" style="color:var(--ink-2);">Systems Library</a>
+      <a href="property-protection/" style="color:var(--ink-2);">Property Protection</a>
+      <a href="https://calendly.com/michaelfchaves/15-min-compliance-scan" target="_blank" rel="noopener noreferrer" style="color:var(--ink-2);">Book a fit call</a>
+    </div>
+    <div style="display:grid;gap:6px;">
+      <a href="mailto:Michael@SubtractArchitect.com" style="color:var(--ink-2);">Michael@SubtractArchitect.com</a>
+      <a href="tel:+16172300760" style="color:var(--ink-2);">617-230-0760</a>
+      <span>&copy; 2026 Michael F. Chaves. Subtract Architect Studios&trade;</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var TO = 'Michael@SubtractArchitect.com';
+  function uuid(){ try { return crypto.randomUUID(); } catch(e){ return ''; } }
+  // Builds a ready-to-send email with everything the visitor typed, used when the
+  // site cannot deliver the request itself.
+  function mailtoFor(form){
+    var data = new FormData(form), lines = [], seen = {};
+    var title = form.querySelector('[name=service]');
+    data.forEach(function(v, k){
+      if (k === 'website' || k === 'service' || k === 'submissionId' || !String(v).trim()) return;
+      var name = k.replace(/_/g, ' ');
+      if (seen[k]) { lines[seen[k]-1] += ', ' + v; return; }
+      lines.push(name.charAt(0).toUpperCase() + name.slice(1) + ': ' + v); seen[k] = lines.length;
+    });
+    var subject = 'Website request: ' + (title && title.selectedIndex > 0 ? title.options[title.selectedIndex].text : (title && title.value ? title.value.replace(/-/g, ' ') : 'inquiry'));
+    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    return href.length > 1900 ? 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) : href;
+  }
+  var need = document.getElementById('need'), details = document.getElementById('details');
+  var hints = {
+    'post-quantum-readiness': 'Systems in scope (web apps, APIs, VPN/TLS, stored data, vendors), your industry and what is driving this',
+    'tri-two-evidence': 'Which AI system or workflow, decisions per month, your role and what prompted this',
+    'ai-efficiency': 'Team size, monthly AI spend, tools you use today and your biggest pain point',
+    'consulting': 'What you are trying to achieve, areas of interest, timeline and budget range',
+    'robotics': 'Manufacturer, integrator or operator; make, model and unit count; site location; urgency',
+    'property-protection': 'Your role, the buildings and your concerns, and whether you want an assessment or a consultation',
+    'work-with-us': 'Your question, partnership idea or request'
+  };
+  function setNeed(v){ if (!need || !v || !hints[v]) return; need.value = v; details.placeholder = hints[v]; }
+  if (need) {
+    need.addEventListener('change', function(){ details.placeholder = hints[need.value] || 'What you need and any details that help'; });
+    try { setNeed(new URLSearchParams(location.search).get('need')); } catch(e){}
+    document.querySelectorAll('[data-need]').forEach(function(a){
+      a.addEventListener('click', function(){ setNeed(a.getAttribute('data-need')); setTimeout(function(){ need.focus({preventScroll:true}); }, 400); });
+    });
+  }
+  document.querySelectorAll('form.f').forEach(function(form){
+    var status = form.querySelector('.status'), btn = form.querySelector('button[type=submit]'), sid;
+    form.addEventListener('input', function(){ sid = undefined; });
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      if (btn.disabled) return;
+      var fields = new URLSearchParams(new FormData(form));
+      sid = sid || uuid(); if (sid) fields.set('submissionId', sid);
+      var label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+      status.className = 'status'; status.textContent = '';
+      try {
+        var res = await fetch(form.action, { method:'POST', body: fields });
+        var text = (res.headers.get('content-type') || '').indexOf('text/plain') === 0 ? await res.text() : '';
+        if (!res.ok) {
+          var err = new Error(text || 'We could not send that automatically. Please email it to ' + TO + '.');
+          err.fallback = res.status >= 500 || !text; throw err;
+        }
+        form.reset(); sid = undefined;
+        status.className = 'status ok'; status.textContent = text || 'Thank you. Your request is in.';
+      } catch (err) {
+        status.className = 'status err'; status.textContent = err.message;
+        if (err.fallback !== false) {
+          var a = document.createElement('a');
+          a.href = mailtoFor(form); a.textContent = ' Email this request instead';
+          a.style.textDecoration = 'underline'; a.style.color = 'inherit';
+          status.appendChild(a);
+        }
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  });
+})();
+</script>
+<script>
+/* Subtract Architect Studios: two-axis dot globe. Canvas 2D, no libraries.
+   Colors come from CSS custom properties on the canvas (--g-land, --g-grid, --g-arc, --g-node, --g-glow, --g-rim). */
+(function(){
+  var cv = document.getElementById('globe');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var MASKS = {"2600": "AAISQhQwAZmJzFva/r5X//K3nd2srO7nKyM5uencTn56c3Obmpzc5uanJz05qcnNTk5iMxOTnJyc1OYmIzE5CajNTEZ6MlMRmoyE9GSmITU5KSnNTkpKclJSgpyUlOCmpSUoqSlJTApqQEFCkpAUlICHhTUgIKlBCApqQELCihAQFKCEFCQgISVBCChJQEIKAhBQgoAEFCCgAQUAKihBQAKKgFRAgoAUFACohQVCKCEBQIoKQFBiAoAUEICgBQUAKCEBQAoKRFACgoAUEIigBQUKKBGRQIoCFFAiIoEUCIigRUUKKBARQIqEBFAiIoEUCAigREYCKBARAIgEAFAhAgAACACAAAQAIACBAAAEAAABAgAAAAAAAgQAAAABAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABKQlJS0tLen568/Pf/w==", "5200": "AAACQhIwEJCBnISgYAcjEBgBzMW2ra17Tzv7/9va9v529vO3lf28re/3Yys7uUnIzmZaczOfkZzM5O5nPzk5ue3KTm56c3Obnpzc5OenJz05qcnNTm5yc1OTmozU5OanNzkZicnNRkZqcxGTmozE9OYmJzU5qcnMTEJqcxMRmpyE5GejITEZqYjPTkJiM1MQmoyUxGajJTUZKYhNTkpqUlOSkpyUxKSnJSUpKYlBTkpKU1ESkpSU1KCnBSUoKIlJSgpKUlMCkpSQVKSkBSUhIaFNSChqUlMKkpSQUKSkBTUhIQFNSAgoUkICGpAQsKaEhAQooQFNSAhYUUICApQQgICEBSwooQUBSAhBQkIKElBQgqSEFCCgIQUJKAhBQlIKEFAQgoSUBCCoJUUIKABBQAoAEFACooQUACCoBUQIKAFBQAqIEFQCooAUAKCoRUQIKhFBwAoAUFQiohEUCKDkBQYgKgFBiAoEUFICgxAUAKCkBUIqKAFRiA4AUFICghQUAKCEBQAoKAFBCAoAUFIigBQUCKCEBQAoKFFACIoAUFKigRUUCKAERQIoKFFAiIoEUAIigREUCKBERQIqAFFAiIoEVCAigREUCKBARQIqEFFAgIoEVCAigREYCKBARQIqEBFAgIgEUCAigREICKBARAIgEAFAgIgAQCACgAEIAIBABAAAEAEAAAgAQCECAAAAAIAABAAAAAEAAAgAAAACAAAIAAACBAAAAAEABAgAAAACAAAAAAAABAAAAAAAAAgAAAACAAAAAAAABAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUhASkJSEZKSlpa0tLfnpT89ffnrz89+f//8="};
+  var small = Math.min(screen.width, screen.height) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
+  var N = small ? 2600 : 5200, bits = atob(MASKS[N]);
+  var land = [], i, k = Math.PI * (1 + Math.sqrt(5)), TAU = Math.PI * 2;
+  for (i = 0; i < N; i++) {
+    if (!((bits.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1)) continue;
+    var phi = Math.acos(1 - 2 * (i + .5) / N), th = (k * (i + .5)) % TAU - Math.PI;
+    var lat = Math.PI / 2 - phi;
+    land.push(Math.cos(lat) * Math.sin(th), Math.sin(lat), Math.cos(lat) * Math.cos(th));
+  }
+  function vec(la, lo){ la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; }
+  var HOME = vec(43.21, -71.54); // Concord, New Hampshire
+  var NODES = [[40.71,-74.01],[43.65,-79.38],[37.77,-122.42],[51.51,-.13],[50.11,8.68],[38.72,-9.14],[-23.55,-46.63],[25.2,55.27],[19.08,72.88],[1.35,103.82],[35.68,139.69],[-33.87,151.21],[6.52,3.38],[47.61,-122.33],[19.43,-99.13]].map(function(p){ return vec(p[0], p[1]); });
+  var GRID = [];
+  (function(){
+    var s, a, b, line, S = 72;
+    [-60, -30, 0, 30, 60].forEach(function(la){ line = []; for (s = 0; s <= S; s++) line.push(vec(la, -180 + 360 * s / S)); GRID.push(line); });
+    for (b = 0; b < 180; b += 30) { line = []; for (s = 0; s <= S; s++) { a = -180 + 360 * s / S; line.push(a <= 0 ? vec(a + 90, b) : vec(90 - a, b + 180)); } GRID.push(line); }
+  })();
+
+  var css, C = {};
+  function readColors(){
+    css = getComputedStyle(cv);
+    ['land','grid','arc','node','glow','rim','body'].forEach(function(n){ C[n] = css.getPropertyValue('--g-' + n).trim() || '#fff'; });
+  }
+  var W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    R = Math.min(W, H) * .4; cx = W / 2; cy = H / 2;
+  }
+
+  var yaw = 71.54 * Math.PI / 180, pitch = .42;
+  var BASE_Y = .11, BASE_P = .045, vy = BASE_Y, vp = BASE_P; // radians per second on each axis
+  var sy, cyw, sp, cp;
+  function rot(v, o){
+    var x = v[0] * cyw + v[2] * sy, z = -v[0] * sy + v[2] * cyw, y = v[1];
+    o[0] = x; o[1] = y * cp - z * sp; o[2] = y * sp + z * cp; return o;
+  }
+
+  var arcs = [], clock = 0, nextArc = 0;
+  function slerp(a, b, t, h, o){
+    var d = Math.acos(Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]))), s = Math.sin(d) || 1;
+    var wa = Math.sin((1 - t) * d) / s, wb = Math.sin(t * d) / s, lift = 1 + h * Math.sin(Math.PI * t);
+    o[0] = (a[0] * wa + b[0] * wb) * lift; o[1] = (a[1] * wa + b[1] * wb) * lift; o[2] = (a[2] * wa + b[2] * wb) * lift; return o;
+  }
+  function spawn(t){
+    var a = Math.random() < .6 ? HOME : NODES[(Math.random() * NODES.length) | 0];
+    var b = NODES[(Math.random() * NODES.length) | 0];
+    if (a === b) return;
+    var d = Math.acos(a[0]*b[0] + a[1]*b[1] + a[2]*b[2]);
+    arcs.push({ a: a, b: b, h: .06 + .22 * d / Math.PI, t0: t, life: 4.2 + Math.random() * 1.6 });
+  }
+
+  var tmp = [0,0,0], tmp2 = [0,0,0];
+  function draw(){
+    sy = Math.sin(yaw); cyw = Math.cos(yaw); sp = Math.sin(pitch); cp = Math.cos(pitch);
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(cx, cy, R * .85, cx, cy, R * 1.32);
+    g.addColorStop(0, C.glow); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.32, 0, TAU); ctx.fill();
+    var bg = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+    bg.addColorStop(0, C.body); bg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+
+    // graticule: front and back halves
+    var front = new Path2D(), back = new Path2D();
+    GRID.forEach(function(line){
+      var prev = null, pz = 0;
+      line.forEach(function(v){
+        rot(v, tmp);
+        var x = cx + tmp[0] * R, y = cy - tmp[1] * R;
+        if (prev) { var p = (tmp[2] + pz) > 0 ? front : back; p.moveTo(prev[0], prev[1]); p.lineTo(x, y); }
+        prev = [x, y]; pz = tmp[2];
+      });
+    });
+    ctx.strokeStyle = C.grid; ctx.lineWidth = Math.max(1, dpr * .7);
+    ctx.globalAlpha = .18; ctx.stroke(back);
+    ctx.globalAlpha = .55; ctx.stroke(front);
+
+    // land dots in depth buckets
+    var buckets = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+    var base = R * (small ? .0115 : .0088);
+    for (var j = 0; j < land.length; j += 3) {
+      tmp2[0] = land[j]; tmp2[1] = land[j + 1]; tmp2[2] = land[j + 2];
+      rot(tmp2, tmp);
+      var z = tmp[2], x = cx + tmp[0] * R, y = cy - tmp[1] * R;
+      var bk = z < 0 ? 0 : z < .35 ? 1 : z < .7 ? 2 : 3;
+      var r = bk === 0 ? base * .6 : base * (.6 + .4 * z);
+      buckets[bk].moveTo(x + r, y); buckets[bk].arc(x, y, r, 0, TAU);
+    }
+    ctx.fillStyle = C.land;
+    [.13, .45, .75, 1].forEach(function(a, n){ ctx.globalAlpha = a; ctx.fill(buckets[n]); });
+
+    // rim
+    ctx.globalAlpha = .55; ctx.strokeStyle = C.rim; ctx.lineWidth = Math.max(1, dpr);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+
+    // arcs
+    ctx.lineCap = 'round';
+    arcs = arcs.filter(function(a){ return clock - a.t0 < a.life; });
+    arcs.forEach(function(a){
+      var age = clock - a.t0, grow = Math.min(1, age / 1.5), fade = Math.min(1, (a.life - age) / .9);
+      var S = 40, n = Math.max(2, Math.ceil(S * grow)), pts = [];
+      for (var s = 0; s <= n; s++) { slerp(a.a, a.b, Math.min(grow, s / S), a.h, tmp2); rot(tmp2, tmp); pts.push([cx + tmp[0] * R, cy - tmp[1] * R, tmp[2]]); }
+      for (s = 1; s < pts.length; s++) {
+        var vis = (pts[s][2] + pts[s - 1][2]) > -.15;
+        ctx.globalAlpha = fade * (vis ? .9 : .15) * (.35 + .65 * s / pts.length);
+        ctx.strokeStyle = C.arc; ctx.lineWidth = dpr * 1.4;
+        ctx.beginPath(); ctx.moveTo(pts[s - 1][0], pts[s - 1][1]); ctx.lineTo(pts[s][0], pts[s][1]); ctx.stroke();
+      }
+      var head = pts[pts.length - 1];
+      if (head[2] > -.15) { ctx.globalAlpha = fade; ctx.fillStyle = C.arc; ctx.beginPath(); ctx.arc(head[0], head[1], dpr * 2.4, 0, TAU); ctx.fill(); }
+    });
+
+    // nodes
+    ctx.fillStyle = C.node;
+    NODES.forEach(function(v){ rot(v, tmp); if (tmp[2] > .05) { ctx.globalAlpha = .4 + .6 * tmp[2]; ctx.beginPath(); ctx.arc(cx + tmp[0] * R, cy - tmp[1] * R, dpr * 2, 0, TAU); ctx.fill(); } });
+    rot(HOME, tmp);
+    if (tmp[2] > 0) {
+      var hx = cx + tmp[0] * R, hy = cy - tmp[1] * R, pulse = (clock % 2.4) / 2.4;
+      ctx.globalAlpha = 1; ctx.fillStyle = C.arc; ctx.beginPath(); ctx.arc(hx, hy, dpr * 3.2, 0, TAU); ctx.fill();
+      ctx.globalAlpha = (1 - pulse) * tmp[2]; ctx.strokeStyle = C.arc; ctx.lineWidth = dpr * 1.2;
+      ctx.beginPath(); ctx.arc(hx, hy, dpr * (4 + pulse * 16), 0, TAU); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var running = false, visible = true, last = 0, raf = 0;
+  var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function frame(t){
+    raf = 0;
+    if (!running) return;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    clock += dt;
+    if (!drag) {
+      vy += (BASE_Y - vy) * Math.min(1, dt * 1.2); vp += (BASE_P - vp) * Math.min(1, dt * 1.2);
+      yaw += vy * dt; pitch += vp * dt;
+    }
+    if (clock >= nextArc) { spawn(clock); nextArc = clock + .7 + Math.random() * .9; }
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function update(){
+    var go = visible && !document.hidden && !reduce.matches;
+    if (go && !running) { running = true; last = 0; if (!raf) raf = requestAnimationFrame(frame); }
+    if (!go) { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    if (reduce.matches) { if (!arcs.length) { for (var q = 0; q < 5; q++) spawn(-2); } clock = 2; draw(); }
+  }
+
+  var drag = false, lx = 0, ly = 0, lt = 0;
+  cv.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse') return;
+    drag = true; lx = e.clientX; ly = e.clientY; lt = performance.now();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  cv.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    var now = performance.now(), dx = e.clientX - lx, dy = e.clientY - ly, dt = Math.max(16, now - lt) / 1000;
+    yaw += dx * .006; pitch += dy * .006; vy = dx * .006 / dt; vp = dy * .006 / dt;
+    lx = e.clientX; ly = e.clientY; lt = now;
+    if (!running) draw();
+  });
+  function end(){ drag = false; }
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+
+  readColors(); size();
+  window.addEventListener('resize', function(){ size(); if (!running) draw(); });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ readColors(); });
+  if (reduce.addEventListener) reduce.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ visible = es[0].isIntersecting; update(); });
+    io.observe(cv);
+  }
+  spawn(0); spawn(0);
+  draw(); update();
+})();
+
+</script>
+<div class="pv" role="navigation" aria-label="Design previews">
+  <a href="index.html">All options</a><a href="a.html">A Signal</a><a href="b.html">B Graphite</a><a href="c.html" aria-current="page">C Daylight</a>
+</div>
+<style>.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(20,20,24,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pv a{color:#d8dbe2;text-decoration:none;padding:10px 14px;border-radius:999px;white-space:nowrap}.pv a[aria-current]{background:#fff;color:#111}</style>
+<script>document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('form.f'))return;e.preventDefault();e.stopImmediatePropagation();var s=f.querySelector('.status');if(s){s.className='status ok';s.textContent='Preview only. On the live site this sends your request to Michael.';}},true);</script></body>
+</html>
