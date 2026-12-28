@@ -136,6 +136,10 @@ export function resetRateLimit() {
 function rateLimited(ip) {
   const now = Date.now();
   const recent = (rateHits.get(ip) || []).filter((t) => now - t < rateWindowMs);
+  if (recent.length >= rateMax) {
+    rateHits.set(ip, recent);
+    return true;
+  }
   recent.push(now);
   rateHits.set(ip, recent);
   if (rateHits.size > 5000) {
@@ -143,7 +147,7 @@ function rateLimited(ip) {
       if (!times.some((t) => now - t < rateWindowMs)) rateHits.delete(key);
     }
   }
-  return recent.length > rateMax;
+  return false;
 }
 
 function hasHeaderInjection(value) {

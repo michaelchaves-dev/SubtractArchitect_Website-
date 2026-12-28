@@ -202,6 +202,17 @@ test("rate limit returns 429 after repeated posts", async () => {
   assert.equal(last.status, 429);
 });
 
+test("already rate-limited posts stay 429 without growing work", async () => {
+  const headers = { "x-forwarded-for": "203.0.113.11" };
+  for (let i = 0; i < 8; i += 1) {
+    await POST(formRequest({ ...validFields, email: "not-an-email" }, { headers }));
+  }
+  for (let i = 0; i < 20; i += 1) {
+    const res = await POST(formRequest({ ...validFields, email: "not-an-email" }, { headers }));
+    assert.equal(res.status, 429);
+  }
+});
+
 test("parse accepts a complete valid request", () => {
   const parsed = parse(new URLSearchParams(validFields));
   assert.equal(parsed.data.email, "ada@example.com");
