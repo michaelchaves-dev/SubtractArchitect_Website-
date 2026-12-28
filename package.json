@@ -14,7 +14,7 @@
     "audit": "npm audit --audit-level=high"
   },
   "dependencies": {
-    "@vercel/blob": "2.9.0",
+    "@vercel/blob": "3.0.1",
     "nodemailer": "10.6.1"
   },
   "devDependencies": {
