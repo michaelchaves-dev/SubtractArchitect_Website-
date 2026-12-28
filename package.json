@@ -5,9 +5,20 @@
   "engines": {
     "node": ">=20"
   },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/*.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "validate-json": "node scripts/validate-json.mjs",
+    "sbom": "cyclonedx-npm --spec-version 1.6 --output-format JSON --output-file sbom.cdx.json --output-reproducible",
+    "audit": "npm audit --audit-level=high"
+  },
   "dependencies": {
     "@vercel/blob": "2.9.0",
     "nodemailer": "10.6.1"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "7.0.1"
   },
   "overrides": {
     "zod": "4.6.7"
