@@ -95,8 +95,8 @@ PRIVACY = '''<section class="page-hero"><div class="wrap">
   <h3>When you visit</h3>
   <p>We use Vercel Web Analytics to count page views and see which pages are useful. It does not use cookies and does not identify you personally. Our hosting provider, Vercel, also keeps standard server logs, such as IP address, browser type and time of visit, to run and protect the site.</p>
   <p>To stop automated spam, the form briefly checks how many requests come from the same IP address. That count is held in memory for about ten minutes and is not saved with your request.</p>
-  <h3>When you use the SAS Steward</h3>
-  <p>The SAS Steward assistant runs entirely in your browser. Nothing you type into it is sent to us or to anyone else. Your browser remembers, for the current visit only, that the Steward has already greeted you.</p>
+  <h3>When you use Bella, our on-page guide</h3>
+  <p>Bella, our automated on-page guide, runs entirely in your browser. If you turn on her voice, your own device reads the replies aloud. Nothing you type to her is sent to us or to anyone else. Your browser remembers, for the current visit only, that the Steward has already greeted you.</p>
 
   <h2>How we use it</h2>
   <ul>
@@ -184,6 +184,6 @@ INDEX = '''<section class="page-hero"><div class="wrap">
 </div>''' % CAL
 
 if __name__ == '__main__':
-    page('privacy/', 'Privacy notice | Subtract Architect Studios', 'How SubtractArchitect.com handles the information you send through its request form, analytics and the SAS Steward assistant.', PRIVACY)
+    page('privacy/', 'Privacy notice | Subtract Architect Studios', 'How SubtractArchitect.com handles the information you send through its request form, analytics and Bella, the on-page guide.', PRIVACY)
     page('site-index/', 'Site index | Subtract Architect Studios', 'Every page and section of SubtractArchitect.com in one place.', INDEX)
     print('pages ok')
