@@ -5,10 +5,11 @@ import re
 MARKS = [
  "Subtract Architect Studios","SubtractArchitectStudios","SubtracToken Router","AI Inference Market",
  "AI Without the Freakout","The Sentinel Ledger","The Hope Ledger","Tech When You're Ready","Tech When You&#39;re Ready",
- "TecnoATuTiempo","Negative Step Zero","Masquerade Party Protocol","RelAI Race","Relay Race","TriTwo","Tri-Two",
+ "TecnoATuTiempo","Negative Step Zero","Masquerade Party Protocol","RelAi Race","Relay Race","Tri-Two","Tri-Two",
  "Engineering by Subtraction","Human is the loop","Intelligence by Subtraction","Quantum Subtraction Theory",
  "Quantum Ghost Subtraction Cipher","Mycelial","PQC Lab","SAS Steward","bellaOS","Systems Library",
  "AI Efficiency Review","Post-Quantum Readiness Review","Maine Revitalization Initiative","AIM",
+ "Post-Quantum Security","MarciAi","Sentinel Security Control Plane","HouseVault-PQC","Ai-WoF","DAR",
 ]
 REGISTERED = []
 SKIP_TAGS = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<title>.*?</title>|<textarea\b.*?</textarea>|<option\b.*?</option>|<[^>]+>)', re.S|re.I)

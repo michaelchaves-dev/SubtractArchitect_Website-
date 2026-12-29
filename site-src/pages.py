@@ -131,7 +131,7 @@ PRIVACY = '''<section class="page-hero"><div class="wrap">
   <p>If we change this notice, we'll update the date at the top of this page.</p>
 
   <h2>Copyright and trademarks</h2>
-  <p>&copy; 2026 Michael F. Chaves / Subtract Architect Studios. All rights reserved. Subtract Architect Studios, the SA logo, SubtracToken Router, AI Inference Market, bellaOS, AI Without the Freakout, The Sentinel Ledger, The Hope Ledger, Tech When You're Ready, Intelligence by Subtraction, Human is the loop, Engineering by Subtraction, Negative Step Zero, Masquerade Party Protocol, Relay Race, RelAI Race, TriTwo, Quantum Subtraction Theory, Quantum Ghost Subtraction Cipher, Mycelial, PQC Lab and SAS Steward are trademarks of Michael F. Chaves / Subtract Architect Studios. Other names and logos, including João's List, belong to their owners.</p>
+  <p>&copy; 2026 Michael F. Chaves / Subtract Architect Studios. All rights reserved. Subtract Architect Studios, the SA logo, SubtracToken Router, AI Inference Market, bellaOS, AI Without the Freakout, The Sentinel Ledger, The Hope Ledger, Tech When You're Ready, Intelligence by Subtraction, Human is the loop, Engineering by Subtraction, Negative Step Zero, Masquerade Party Protocol, Relay Race, RelAi Race, Tri-Two, Post-Quantum Security, Quantum Subtraction Theory, Quantum Ghost Subtraction Cipher, Mycelial, PQC Lab, DAR, Ai-WoF, MarciAi, Sentinel Security Control Plane, HouseVault-PQC and SAS Steward are trademarks of Michael F. Chaves / Subtract Architect Studios. Other names and logos, including João's List, belong to their owners.</p>
 </div></section>'''
 
 INDEX = '''<section class="page-hero"><div class="wrap">
@@ -157,15 +157,15 @@ INDEX = '''<section class="page-hero"><div class="wrap">
   </ul></section>
   <section><h2>Work and products</h2><ul>
     <li><a href="/#work">Selected work</a></li>
-    <li><a href="/#products">Products</a><small>AI Inference Market and SubtracToken Router</small></li>
+    <li><a href="/#products">Programs</a><small>AIM, DAR, Ai-WoF, MarciAi, SubtracToken Router, Sentinel, HouseVault-PQC and more</small></li>
     <li><a href="/library/">Systems Library</a><small>70 repositories in 8 families</small></li>
     <li><a href="https://github.com/michaelchaves-dev" target="_blank" rel="noopener noreferrer">GitHub</a><small>Public repositories</small></li>
   </ul></section>
   <section><h2>Methods and research</h2><ul>
-    <li><a href="/#methods">Our methods</a><small>Negative Step Zero, Masquerade Party Protocol, TriTwo and more</small></li>
+    <li><a href="/#methods">Our methods</a><small>Negative Step Zero, Masquerade Party Protocol, RelAi Race, Tri-Two and more</small></li>
     <li><a href="/#research">Research</a><small>Quantum and post-quantum work</small></li>
     <li><a href="https://zenodo.org/records/25092730" target="_blank" rel="noopener">Negative Step Zero on Zenodo</a></li>
-    <li><a href="https://zenodo.org/records/25094016" target="_blank" rel="noopener">TriTwo on Zenodo</a></li>
+    <li><a href="https://zenodo.org/records/25094016" target="_blank" rel="noopener">Tri-Two on Zenodo</a></li>
     <li><a href="https://zenodo.org/records/25093919" target="_blank" rel="noopener">Post-Quantum Security on Zenodo</a></li>
   </ul></section>
   <section><h2>Publications and learning</h2><ul>
