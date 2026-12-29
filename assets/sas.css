@@ -4,10 +4,10 @@
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/media/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
 :root{
-  --bg:#ffffff;--bg-2:#f7f5f0;--bg-3:#efece4;--ink:#12151c;--ink-2:#4a505d;--muted:#7a808c;
+  --bg:#ffffff;--bg-2:#f7f5f0;--bg-3:#efece4;--ink:#12151c;--ink-2:#4a505d;--muted:#636976;
   --line:rgba(18,21,28,.09);--line-2:rgba(18,21,28,.17);
   --gold:#b88a2e;--gold-3:#f6ecd2;--gold-2:#d9b45a;--gold-ink:#8a6418;--gold-rgb:184,138,46;--cyan:#1aa3c9;--cyan-rgb:26,163,201;
-  --navy:#0b1222;--ok:#1f9d63;--bad:#c4453c;--panel:#ffffff;--field:#fbfaf7;
+  --navy:#0b1222;--ok:#17804f;--bad:#c4453c;--panel:#ffffff;--field:#fbfaf7;
   --shadow:0 1px 2px rgba(18,21,28,.05),0 12px 32px -12px rgba(18,21,28,.14);
   --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --sans:"Instrument Sans",var(--sys);
@@ -103,6 +103,9 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
 .b1:hover{filter:brightness(1.06)}.b2:hover{border-color:var(--gold)}
 .tm{font-size:.62em;vertical-align:.55em;font-weight:500;margin-left:.08em;letter-spacing:0}
 
+h1{font-weight:600;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:13ch;color:var(--ink)}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;padding-right:.08em;background:linear-gradient(100deg,#d4a845,#b88a2e 55%,#8a6418);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .tm,h2 .tm{font-family:var(--sans);font-size:.24em;vertical-align:top;position:relative;top:.35em;margin-left:.1em;font-weight:500;color:var(--muted);-webkit-text-fill-color:currentColor}
 /* Footer legal line */
 footer .legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;font-size:12.5px;line-height:1.55}
 footer .legal p{margin:0;max-width:80ch}

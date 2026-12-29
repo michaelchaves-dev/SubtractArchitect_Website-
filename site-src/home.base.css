@@ -4,8 +4,6 @@
 @media(min-width:980px){.hero{grid-template-columns:1.02fr .98fr;gap:24px;padding-top:68px;padding-bottom:48px}}
 .pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);border:1px solid var(--line-2);background:#fff;padding:7px 14px;border-radius:999px;margin:0 0 24px;box-shadow:var(--shadow)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold-2);animation:pulse 2.4s ease-in-out infinite}
-h1{font-weight:800;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:13ch;color:var(--ink)}
-h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#d4a845,#b88a2e 55%,#8a6418);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede-h{font-size:clamp(17px,1.9vw,20px);color:var(--ink-2);max-width:54ch;margin:22px 0 0}
 .assure{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
 .assure li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
