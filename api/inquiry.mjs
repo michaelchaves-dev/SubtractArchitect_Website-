@@ -27,7 +27,7 @@ const services = new Map([
   ["robotics", "Robotics & Maintenance"],
   ["work-with-us", "Work With Us"],
   ["property-protection", "Property Protection"],
-  ["newsletter", "Newsletters"],
+  ["newsletter", "Publications"],
   ["pro-bono", "Pro bono or community project"],
 ]);
 

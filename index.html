@@ -32,7 +32,7 @@
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   color-scheme:light;
 }
-#globe{--g-land:#1f2a3d;--g-grid:#c3c8d2;--g-arc:#c7972f;--g-node:#b8862b;--g-glow:rgba(216,178,92,.20);--g-rim:#c9a24f;--g-body:rgba(26,42,80,.05)}
+#globe{--g-land:#1f2a3d;--g-grid:#c3c8d2;--g-arc:#c7972f;--g-node:#b8862b;--g-glow:rgba(216,178,92,.07);--g-rim:#c9a24f;--g-body:rgba(26,42,80,.025)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -56,7 +56,7 @@ img,video{max-width:100%;display:block}
 
 /* Wordmark: white SAS with a dark edge, gold studio line, as in the logo */
 .wm{display:grid;line-height:1}
-.wm b{font-size:21px;font-weight:900;letter-spacing:.05em;color:#fff;-webkit-text-stroke:1.2px #15181f;paint-order:stroke fill;text-shadow:0 2px 3px rgba(0,0,0,.18)}
+.wm b{font-size:25px;font-weight:900;letter-spacing:.05em;color:#fff;-webkit-text-stroke:2.4px #15181f;paint-order:stroke fill;text-shadow:0 2px 4px rgba(0,0,0,.22)}
 .wm span{font-size:9.5px;letter-spacing:.22em;color:var(--gold);font-weight:800;margin-top:5px}
 
 /* Nav */
@@ -318,7 +318,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
     <canvas id="globe" aria-hidden="true"></canvas>
     <div class="chip c1" aria-hidden="true"><b><i></i>Post-quantum research</b>NIST FIPS 203 &middot; 204 &middot; 205</div>
     <div class="chip c2" aria-hidden="true"><b><i></i>SubtracToken Router</b>Each task to the right model</div>
-    <div class="chip c3" aria-hidden="true"><b><i></i>Tri-Two decisions</b>Yes / no / escalate to a human</div>
+    <div class="chip c3" aria-hidden="true"><b><i></i>TriTwo decisions</b>Yes / no / escalate to a human</div>
   </div>
 </section>
 
@@ -373,9 +373,9 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
         <ul>
           <li><b>Tech When You're Ready for Teams</b>, corporate AI training</li>
           <li><b>Tech When You're Ready</b> in English, Spanish and Portuguese</li>
-          <li><b>Newsletters</b>: AI Without the Freakout and HopeAi</li>
+          <li><b>Publications</b>: AI Without the Freakout, The Sentinel Ledger and The Hope Ledger</li>
         </ul>
-        <a class="more" href="#learn">See learning and newsletters &rarr;</a>
+        <a class="more" href="#learn">See publications and learning &rarr;</a>
       </article>
       <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div>
@@ -563,7 +563,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
     <div>
       <p class="eyebrow">Contact</p>
       <h2>How can we help you today to <em>save time and money tomorrow?</em></h2>
-      <p class="lede">One form for everything: Reviews, assessments, training, router access, consulting, field support, newsletters, community projects and partnerships.</p>
+      <p class="lede">One form for everything: Reviews, assessments, training, router access, consulting, field support, publications, community projects and partnerships.</p>
       <ul class="points">
         <li><b>Pick what you need.</b> The list covers everything on this site.</li>
         <li><b>Tell us the basics.</b> Systems, team, budget, timeline or site details all help.</li>
@@ -586,7 +586,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
             <option value="consulting">Consulting or a custom build</option>
             <option value="robotics">Robotics &amp; Maintenance</option>
             <option value="property-protection">Property Protection assessment or consultation</option>
-            <option value="newsletter">Newsletters (AI Without the Freakout, HopeAi)</option>
+            <option value="newsletter">Publications (AI Without the Freakout, The Sentinel Ledger, The Hope Ledger)</option>
             <option value="pro-bono">Pro bono or community project</option>
             <option value="work-with-us">Question, partnership or something else</option>
           </select>
@@ -674,7 +674,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
     'consulting': 'What you are trying to achieve or build, timeline and budget range',
     'robotics': 'Manufacturer, integrator or operator; make, model and unit count; site location; urgency',
     'property-protection': 'Your role, the buildings and your concerns, and whether you want an assessment or a consultation',
-    'newsletter': 'Which newsletters you want: AI Without the Freakout, HopeAi or both',
+    'newsletter': 'Which publications you want: AI Without the Freakout, The Sentinel Ledger, The Hope Ledger or all three',
     'pro-bono': 'The organization, what it does and the help it needs',
     'work-with-us': 'Your question, partnership idea or request'
   };
