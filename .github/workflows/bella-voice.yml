@@ -30,6 +30,7 @@ jobs:
           python3 site-src/build.py
           python3 site-src/pages.py
           python3 site-src/marks.py
+          mkdir -p media/bella
           git add media/bella index.html
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
