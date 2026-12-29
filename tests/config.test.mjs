@@ -31,3 +31,14 @@ test("SECURITY.md stays honest about PQC and FIPS", () => {
   assert.match(text, /T0/);
   assert.match(text, /T1/);
 });
+
+test("sitemap, robots and Web Analytics script are in place", () => {
+  const sitemap = readFileSync("sitemap.xml", "utf8");
+  for (const path of ["/", "/library/", "/property-protection/"]) {
+    assert.equal(sitemap.includes(`<loc>https://www.subtractarchitect.com${path}</loc>`), true, `sitemap missing ${path}`);
+  }
+  assert.match(readFileSync("robots.txt", "utf8"), /^Sitemap: https:\/\/www\.subtractarchitect\.com\/sitemap\.xml$/m);
+  for (const page of ["index.html", "library/index.html", "property-protection/index.html"]) {
+    assert.equal(readFileSync(page, "utf8").includes('<script defer src="/_vercel/insights/script.js"></script>'), true, `${page} missing analytics script`);
+  }
+});
