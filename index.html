@@ -50,6 +50,7 @@ img,video{max-width:100%;display:block}
 @keyframes ticker{to{transform:translateX(-50%)}}
 @keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
 @keyframes bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes dots{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* Nav */
@@ -216,6 +217,10 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
 .st-x:hover,.st-voice:hover{color:var(--ink);border-color:var(--gold)}
 .st-voice[aria-pressed="true"]{color:var(--gold-2);border-color:var(--gold)}
 .av{position:relative;width:46px;height:46px;flex:none}
+.st-top .av{width:58px;height:58px}
+.av .halo{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(var(--gold-rgb),.9) 75%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation:spin 3.2s linear infinite}
+.av.talk .halo{animation-duration:1.1s;background:conic-gradient(from 0deg,transparent 0 45%,rgba(var(--cyan-rgb),.95) 70%,transparent 90%)}
+.st-top .who span .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:7px;vertical-align:1px}
 .av .core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1c2a4a,#070c18 70%);border:1.5px solid var(--gold);display:grid;place-items:center;overflow:hidden}
 .av .core img{width:64%;height:auto}
 .av .r{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(var(--gold-rgb),.6);animation:ring 2.6s ease-out infinite}
@@ -561,11 +566,11 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
 <section class="st" id="steward" role="dialog" aria-modal="false" aria-labelledby="stTitle" hidden>
   <div class="st-top">
     <div class="av" id="stAvatar" data-avatar-slot aria-hidden="true">
-      <span class="r"></span><span class="r r2"></span>
+      <span class="halo"></span><span class="r"></span><span class="r r2"></span>
       <span class="core"><img src="/media/sas-mark-gold.png" alt=""></span>
       <span class="wave"><i></i><i></i><i></i><i></i></span>
     </div>
-    <div class="who"><b id="stTitle">SAS Steward</b><span>Automated guide &middot; Michael reads every request</span></div>
+    <div class="who"><b id="stTitle">SAS Steward</b><span><i class="live"></i>Automated guide &middot; online</span></div>
     <button class="st-voice" id="stVoice" type="button" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
     <button class="st-x" id="stClose" type="button" aria-label="Close the assistant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
@@ -575,7 +580,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
     <input id="stText" maxlength="300" placeholder="Ask about costs, quantum, training…" aria-label="Type a question">
     <button type="submit">Ask</button>
   </form>
-  <p class="st-foot">Answers come from this site. Nothing you type here is sent anywhere.</p>
+  <p class="st-foot">Answers come from this site, and nothing you type here is sent anywhere. Michael reads every request you send through the form.</p>
 </section>
 
 <script>
@@ -719,6 +724,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
       b.addEventListener('click', function(){ add('me', c[1]); answer(c[0]); });
       quick.appendChild(b);
     });
+    log.scrollTop = log.scrollHeight;
   }
   function actionButton(label, fn){
     var b = document.createElement('button'); b.type = 'button'; b.className = 'st-go'; b.textContent = label;
@@ -735,7 +741,7 @@ footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppe
     say(t.say, function(){
       if (t.need) actionButton(t.go, function(){ goTo(t.need); });
       else if (t.link) actionButton(t.link[1], function(){ close(false); var el = document.querySelector(t.link[0]); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-      chips(MENU.filter(function(m){ return m[0] !== id; }).slice(0, 4).concat([['michael','Talk to Michael']]).filter(function(m, i, a){ return a.findIndex(function(x){ return x[0] === m[0]; }) === i; }));
+      chips(MENU.filter(function(m){ return m[0] !== id; }).slice(0, 2).concat([['michael','Talk to Michael']]).filter(function(m, i, a){ return a.findIndex(function(x){ return x[0] === m[0]; }) === i; }));
     });
   }
   function match(q){
