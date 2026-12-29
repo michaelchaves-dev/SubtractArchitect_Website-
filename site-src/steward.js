@@ -1,5 +1,5 @@
 (function(){
-  /* SAS Steward: scripted on-page guide. No network calls; replies come from this page.
+  /* Bella, the SAS on-page guide (formerly the SAS Steward): scripted. No network calls; replies come from this page.
      The avatar sits in [data-avatar-slot]; call SASSteward.setAvatar(element) to swap in a
      video or live avatar later without touching the rest. */
   var panel = document.getElementById('steward'), launch = document.getElementById('stLaunch');
@@ -12,7 +12,7 @@
   function store(k, v){ try { if (v === undefined) return sessionStorage.getItem(KEY + k); sessionStorage.setItem(KEY + k, v); } catch(e){ return null; } }
 
   var T = {
-    hello: { say: ["Hi, welcome to Subtract Architect Studios. I'm the SAS Steward, an automated guide.", "Can I help you find something? Pick a topic or type a question."] },
+    hello: { say: ["Hi, welcome to Subtract Architect Studios. I'm Bella from Subtract Studios, your automated guide.", "Can I help you find something? Pick a topic or type a question."] },
     costs: { keys: ['cost','spend','save','saving','cheap','budget','token','bill','expensive','efficien','llm','openai','chatgpt','claude','model'], say: ["Our AI Efficiency Review looks at what your team spends on AI and where it leaks: duplicate calls, oversized models and bloated prompts.", "It's at zero cost to you, and you keep the report."], need: 'ai-efficiency', go: 'Start an AI Efficiency Review' },
     quantum: { keys: ['quantum','pqc','post-quantum','encrypt','crypto','rsa','nist','harvest','cipher','security','secure'], say: ["Data copied today can be unlocked once quantum computers are strong enough. NIST plans to phase out today's public-key methods after 2030 and disallow them after 2035.", "Our Post-Quantum Readiness Review maps where you use encryption and what to move first, at zero cost to you."], need: 'post-quantum-readiness', go: 'Start a Readiness Review' },
     human: { keys: ['human','approval','approve','loop','governance','audit','evidence','tri-two','tri two','ternary','decision','compliance','risk'], say: ["At SAS, Human is the loop: a designated, credentialed human approves every action that carries risk.", "Our Tri-Two Evidence Assessment checks whether your AI decisions can be traced, explained and escalated to a person."], need: 'tri-two-evidence', go: 'Ask about a Tri-Two Assessment' },
@@ -31,10 +31,27 @@
   };
   var MENU = [['costs','Lower our AI costs'],['quantum','Post-quantum readiness'],['training','Train my team'],['methods','How you work'],['michael','Talk to Michael']];
 
+  // Voice: prefer a Scottish voice (Apple's Fiona) where the device has one, then a British English
+  // voice, then the device default. Browser speech only: nothing is sent off the page.
+  var voice = null;
+  function pickVoice(){
+    if (!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices() || []; if (!vs.length) return;
+    function lang(v){ return String(v.lang || '').toLowerCase().replace('_', '-'); }
+    function find(f){ for (var i = 0; i < vs.length; i++) if (f(vs[i])) return vs[i]; return null; }
+    var GB_F = /(fiona|kate|serena|stephanie|martha|libby|sonia|maisie|hazel|susan|uk english female)/i;
+    voice = find(function(v){ return /fiona/i.test(v.name) || /scot|gbsct/.test(lang(v)) || /scottish/i.test(v.name); })
+      || find(function(v){ return lang(v) === 'en-gb' && GB_F.test(v.name); })
+      || find(function(v){ return lang(v) === 'en-gb'; })
+      || null;
+  }
+  if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){ speechSynthesis.onvoiceschanged = pickVoice; } }
   function speak(s){
     if (!voiceOn || !('speechSynthesis' in window)) return;
     try {
-      var u = new SpeechSynthesisUtterance(s); u.rate = 1.02;
+      if (!voice) pickVoice();
+      var u = new SpeechSynthesisUtterance(s); u.rate = 1;
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
       u.onstart = function(){ av.classList.add('talk'); };
       u.onend = u.onerror = function(){ if (!speechSynthesis.speaking) av.classList.remove('talk'); };
       speechSynthesis.speak(u);
