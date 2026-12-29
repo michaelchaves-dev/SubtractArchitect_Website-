@@ -785,8 +785,25 @@ main{position:relative}
       || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){ speechSynthesis.onvoiceschanged = pickVoice; } }
+  // Recorded lines (media/bella, listed at build time) play first; any line without a
+  // recording falls back to the device voice above.
+  var AUDIO = {"Hi, welcome to Subtract Architect Studios. I'm Bella from Subtract Studios, your automated guide.": "/media/bella/b-0967978f27e3.mp3", "Can I help you find something? Pick a topic or type a question.": "/media/bella/b-d69ccce6d121.mp3", "Our AI Efficiency Review looks at what your team spends on AI and where it leaks: duplicate calls, oversized models and bloated prompts.": "/media/bella/b-abba50f3606d.mp3", "It's at zero cost to you, and you keep the report.": "/media/bella/b-f01f5a375bb7.mp3", "Data copied today can be unlocked once quantum computers are strong enough. NIST plans to phase out today's public-key methods after 2030 and disallow them after 2035.": "/media/bella/b-243de4c5d16b.mp3", "Our Post-Quantum Readiness Review maps where you use encryption and what to move first, at zero cost to you.": "/media/bella/b-974da7b60730.mp3", "At SAS, Human is the loop: a designated, credentialed human approves every action that carries risk.": "/media/bella/b-4ad21ac84de1.mp3", "Our Tri-Two Evidence Assessment checks whether your AI decisions can be traced, explained and escalated to a person.": "/media/bella/b-574c8542ea0a.mp3", "SubtracToken Router gives you one endpoint for all your AI calls. It sends each task to the cheapest capable model, enforces hard budget caps and reports what you saved.": "/media/bella/b-6c86cadf7da9.mp3", "It's in private beta. You can request access.": "/media/bella/b-56862dfdb8ad.mp3", "Tech When You're Ready for Teams is plain-language AI training and AI-use guidelines for your staff.": "/media/bella/b-57bd367fb378.mp3", "For individuals, Tech When You're Ready is an eight-module course for adults 40 and older, in English, Spanish and Portuguese.": "/media/bella/b-b3e3610885ee.mp3", "We publish three: AI Without the Freakout explains AI calmly, The Sentinel Ledger shows how AI-powered scams work and how to spot them, and The Hope Ledger tracks real progress in medicine and science.": "/media/bella/b-883e38ac6c54.mp3", "Leave your email and Michael will add you.": "/media/bella/b-7686e84c5cfa.mp3", "SAS runs on its own methods: Engineering by Subtraction, Negative Step Zero, the Masquerade Party Protocol for privacy, Relay Race and RelAI Race for cheaper, verified AI work, and the TriTwo ternary layer.": "/media/bella/b-40f2405c1af9.mp3", "Two of them are published papers on Zenodo.": "/media/bella/b-3c4182db83de.mp3", "We set time aside for pro bono work, like the website we built for the CARE for JAJJA Foundation in Uganda, and the Maine Revitalization Initiative.": "/media/bella/b-d68dcca1d1a9.mp3", "If you run a community project that needs web or technology help, tell us about it.": "/media/bella/b-e340f99b3cc7.mp3", "We provide robotics field support and maintenance across New England for manufacturers, integrators and operators.": "/media/bella/b-da679e354f08.mp3", "Property Protection helps owners and managers find risks in their buildings and operations.": "/media/bella/b-fc919e757443.mp3", "We design programs and write software, from automations to full systems, and a human approves every change we ship.": "/media/bella/b-03730b298f79.mp3", "We've published three papers on Zenodo: Negative Step Zero, TriTwo and Post-Quantum Security. Our research also covers Quantum Subtraction Theory and a daily post-quantum lab, and AIM tracks what AI costs model by model.": "/media/bella/b-45f69679b1a4.mp3", "The private consultation and our Reviews are at zero cost to you. Build and support work is scoped and quoted after the Review, and Michael talks costs through with you directly before any work starts.": "/media/bella/b-9092ba79a9fe.mp3", "Michael F. Chaves founded SAS and works with every client one on one. You can book a private 30-minute fit call, or a quick 15-minute intro, at calendly.com/michaelfchaves, call 617-230-0760, or send a request here and he'll reply within 2 business days.": "/media/bella/b-02fe530aa4db.mp3", "I don't have a good answer for that on this page, but Michael can answer it directly.": "/media/bella/b-952d3c71fec9.mp3"}, aq = [], cur = null;
+  function playNext(){
+    if (cur || !aq.length) return;
+    cur = new Audio(aq.shift());
+    cur.onplay = function(){ av.classList.add('talk'); };
+    cur.onended = cur.onerror = function(){ cur = null; if (!aq.length) av.classList.remove('talk'); playNext(); };
+    var p = cur.play(); if (p && p.catch) p.catch(function(){ cur = null; aq = []; av.classList.remove('talk'); });
+  }
+  function hush(){
+    aq = []; if (cur) { try { cur.pause(); } catch(e){} cur = null; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    av.classList.remove('talk');
+  }
   function speak(s){
-    if (!voiceOn || !('speechSynthesis' in window)) return;
+    if (!voiceOn) return;
+    if (AUDIO && AUDIO[s]) { aq.push(AUDIO[s]); playNext(); return; }
+    if (!('speechSynthesis' in window)) return;
     try {
       if (!voice) pickVoice();
       var u = new SpeechSynthesisUtterance(s); u.rate = 1;
@@ -856,8 +873,7 @@ main{position:relative}
   }
   function close(byUser){
     panel.hidden = true; launch.hidden = false; launch.setAttribute('aria-expanded', 'false');
-    try { speechSynthesis.cancel(); } catch(e){}
-    av.classList.remove('talk');
+    hush();
     if (byUser !== false) store('', 'closed');
   }
   launch.addEventListener('click', function(){ open(true); });
@@ -865,7 +881,7 @@ main{position:relative}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) { close(true); launch.focus(); } });
   voiceBtn.addEventListener('click', function(){
     voiceOn = !voiceOn; voiceBtn.setAttribute('aria-pressed', String(voiceOn));
-    if (!voiceOn) { try { speechSynthesis.cancel(); } catch(e){} av.classList.remove('talk'); }
+    if (!voiceOn) { hush(); }
     else { var last = log.querySelectorAll('.msg.bot'); if (last.length) speak(last[last.length - 1].textContent); }
   });
   form.addEventListener('submit', function(e){
