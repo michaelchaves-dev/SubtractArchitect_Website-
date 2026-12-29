@@ -46,8 +46,25 @@
       || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){ speechSynthesis.onvoiceschanged = pickVoice; } }
+  // Recorded lines (media/bella, listed at build time) play first; any line without a
+  // recording falls back to the device voice above.
+  var AUDIO = __BELLA_AUDIO__, aq = [], cur = null;
+  function playNext(){
+    if (cur || !aq.length) return;
+    cur = new Audio(aq.shift());
+    cur.onplay = function(){ av.classList.add('talk'); };
+    cur.onended = cur.onerror = function(){ cur = null; if (!aq.length) av.classList.remove('talk'); playNext(); };
+    var p = cur.play(); if (p && p.catch) p.catch(function(){ cur = null; aq = []; av.classList.remove('talk'); });
+  }
+  function hush(){
+    aq = []; if (cur) { try { cur.pause(); } catch(e){} cur = null; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    av.classList.remove('talk');
+  }
   function speak(s){
-    if (!voiceOn || !('speechSynthesis' in window)) return;
+    if (!voiceOn) return;
+    if (AUDIO && AUDIO[s]) { aq.push(AUDIO[s]); playNext(); return; }
+    if (!('speechSynthesis' in window)) return;
     try {
       if (!voice) pickVoice();
       var u = new SpeechSynthesisUtterance(s); u.rate = 1;
@@ -117,8 +134,7 @@
   }
   function close(byUser){
     panel.hidden = true; launch.hidden = false; launch.setAttribute('aria-expanded', 'false');
-    try { speechSynthesis.cancel(); } catch(e){}
-    av.classList.remove('talk');
+    hush();
     if (byUser !== false) store('', 'closed');
   }
   launch.addEventListener('click', function(){ open(true); });
@@ -126,7 +142,7 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) { close(true); launch.focus(); } });
   voiceBtn.addEventListener('click', function(){
     voiceOn = !voiceOn; voiceBtn.setAttribute('aria-pressed', String(voiceOn));
-    if (!voiceOn) { try { speechSynthesis.cancel(); } catch(e){} av.classList.remove('talk'); }
+    if (!voiceOn) { hush(); }
     else { var last = log.querySelectorAll('.msg.bot'); if (last.length) speak(last[last.length - 1].textContent); }
   });
   form.addEventListener('submit', function(e){

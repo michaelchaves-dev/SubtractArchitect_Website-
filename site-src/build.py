@@ -11,7 +11,8 @@ one=''.join(f'<span><b>&#9670;</b> {i.replace(chr(39),"&#39;")}</span>' for i in
 tpl=tpl.replace('__TICKER__',one+one)
 tpl=tpl.replace("Our post-quantum cryptography lab checks SAS code against NIST's post-quantum standards every morning.","Our post-quantum cryptography lab runs automated checks across SAS code repositories every morning.")
 tpl=tpl.replace("SAS methods for testing AI agents against each other and against disguised inputs before they reach production.","SAS's own named methods, each built to solve a specific problem in how AI systems are designed and checked.")
-tpl=tpl.replace('__FORMJS__',f).replace('__STEWARDJS__',open('steward.js').read())
+import bella_lines
+tpl=tpl.replace('__FORMJS__',f).replace('__STEWARDJS__',open('steward.js').read().replace('__BELLA_AUDIO__',json.dumps(bella_lines.manifest(),ensure_ascii=False).replace('</','<\\/')))
 g=open('globe.tpl.js').read().replace('__MASKS__',json.dumps(json.load(open('land.json'))))
 tpl=tpl.replace('__GLOBEJS__',g)
 tpl=tpl.replace('__HOMECSS__',open('home.base.css').read())
