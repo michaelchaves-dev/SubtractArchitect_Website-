@@ -3,7 +3,7 @@ name: bella-voice
 on:
   workflow_dispatch:
   push:
-    branches: [site/bella-recorded-voice]
+    branches: [main]
     paths: ["site-src/steward.js", "site-src/bella_*.py", ".github/workflows/bella-voice.yml"]
 
 permissions:
