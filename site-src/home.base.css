@@ -164,7 +164,7 @@ main{position:relative}
 .hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;margin:0 0 14px}
 
 /* Private engagement path */
-.path{display:grid;gap:14px;counter-reset:p}
+.path{display:grid;gap:14px;counter-reset:p;margin:0;padding:0}
 @media(min-width:900px){.path{grid-template-columns:repeat(4,1fr)}}
 .path li{list-style:none;counter-increment:p;position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;box-shadow:var(--shadow)}
 .path li::before{content:"0" counter(p);display:block;font-family:var(--serif);font-style:italic;font-size:34px;line-height:1;color:var(--gold);margin-bottom:12px}

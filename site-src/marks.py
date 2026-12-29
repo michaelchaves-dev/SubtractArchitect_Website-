@@ -15,7 +15,7 @@ SKIP_TAGS = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<title>.*?</
 def _pat(names):
     names = sorted(names, key=len, reverse=True)
     # not followed by a mark already, a letter, or inside a longer word / URL-ish token
-    return re.compile(r'(?<![\w.@/-])(' + '|'.join(re.escape(n) for n in names) + r')(?![\w™®]|&trade;|&reg;|\.com)', re.I if False else 0)
+    return re.compile(r'(?<![\w.@/-])(' + '|'.join(re.escape(n) for n in names) + r')(?![\w™®-]|&trade;|&reg;|\.com)', re.I if False else 0)
 def mark(html):
     pat = _pat(MARKS + REGISTERED)
     def sub(m):
