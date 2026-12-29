@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Property Inspections &amp; Preventative Maintenance | Subtract Architect Studios</title>
   <meta name="description" content="Property inspection, preventative maintenance, and technology-enabled property management solutions for commercial and residential properties.">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://www.subtractarchitect.com/property-protection/">
   <meta property="og:title" content="Property Inspections &amp; Preventative Maintenance | Subtract Architect Studios">
   <meta property="og:description" content="Property inspection, preventative maintenance, and technology-enabled property management solutions for commercial and residential properties.">
@@ -40,59 +40,55 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/assets/sas.css">
   <style>
-    :root{--bg:#0c0c0c;--ink:#e8e4dc;--muted:#8b8b83;--lime:#c6f000;--line:#2a2a2a;--panel:#11110f;--max:1180px;--body:#b7b4ae}
+    :root{--bg:#ffffff;--ink:#12151c;--muted:#6b7180;--lime:#8a6418;--line:rgba(18,21,28,.11);--panel:#ffffff;--max:1200px;--body:#4a505d}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:76px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55;background-image:radial-gradient(rgba(255,255,255,.035) .6px,transparent .6px);background-size:3px 3px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;}
     a{color:inherit}
     img{max-width:100%;height:auto}
-    .skip{position:absolute;left:12px;top:-48px;background:var(--lime);color:#0c0c0c;padding:10px 14px;z-index:80;font-weight:800;text-decoration:none}
-    .skip:focus{top:12px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .wrap{width:min(var(--max),90vw);margin:auto}
-    .bar{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(8,8,8,.94);backdrop-filter:blur(14px)}
-    .barin{width:min(var(--max),94vw);margin:auto;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px 20px;flex-wrap:wrap;padding:8px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
     .mark{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
     .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
-    .seal{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(198,240,0,.35)}
+    .seal{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(184,138,46,.45)}
     .nav{display:flex;flex-wrap:wrap;gap:14px 22px;color:var(--muted)}
     .nav a{text-decoration:none}
     .nav a:hover,.nav a[aria-current="page"]{color:var(--lime)}
     .nav a[href*="github"]{color:var(--lime)}
     .kicker,.idx{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
-    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+    h1,h2,h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
     h1{font-size:clamp(38px,5vw,68px);line-height:.98;letter-spacing:-.03em;margin:14px 0 16px}
-    h1 span{display:block;font-style:italic;color:var(--lime)}
+    h1 span{display:block;font-family:var(--serif);font-style:italic;font-weight:400;color:#b88a2e}
     h2{font-size:clamp(32px,4vw,48px);line-height:1.08;margin:12px 0 16px;max-width:18em}
     h3{font-size:22px;line-height:1.25;margin:0 0 10px}
-    .tagline{margin:0 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,2.4vw,30px);color:var(--lime)}
+    .tagline{margin:0 0 18px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);color:var(--lime)}
     .lede{max-width:68ch;color:var(--body);font-size:18px;line-height:1.7;margin:0 0 14px}
     .hero{padding:56px 0 72px;border-bottom:1px solid var(--line)}
     .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:42px;align-items:center}
     .hero-actions,.lead-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--lime);color:#0c0c0c;padding:13px 18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-    .btn:hover{color:#0c0c0c}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:linear-gradient(135deg,#c99a3a,#9c7220);color:#fff;border-radius:12px;padding:13px 18px;font-size:11px;letter-spacing:.12em;text-transform:none;font-weight:650;font-size:15px;letter-spacing:0;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+    .btn:hover{color:#fff;filter:brightness(1.06)}
     .btn.ghost{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
-    .btn.ghost:hover{color:var(--lime);background:rgba(198,240,0,.06)}
+    .btn.ghost:hover{color:var(--lime);background:rgba(184,138,46,.08)}
     .inpage{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
     .inpage a{color:var(--muted);text-underline-offset:.25em}
     .inpage a:hover{color:var(--lime)}
-    .plate{margin:0;border:1px solid var(--line);background:#11110f}
+    .plate{margin:0;border:1px solid var(--line);background:#fff}
     .plate svg{display:block;width:100%;height:auto}
     .plate figcaption{margin:0;padding:14px 16px 16px;color:var(--muted);font-size:13px;line-height:1.5;border-top:1px solid var(--line)}
     .section{padding:84px 0;border-bottom:1px solid var(--line)}
     .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
-    .card{border:1px solid var(--line);background:var(--panel);padding:22px 22px 24px}
+    .card{border:1px solid var(--line);background:var(--panel);border-radius:18px;box-shadow:0 1px 2px rgba(18,21,28,.05),0 12px 32px -12px rgba(18,21,28,.14);padding:22px 22px 24px}
     .card p{margin:0;color:var(--body);font-size:15px;line-height:1.6}
     .num{margin:0 0 12px;font-size:11px;letter-spacing:.16em;color:var(--muted)}
     .icon{width:28px;height:28px;color:var(--lime);margin-bottom:14px}
     .icon svg{display:block;width:100%;height:100%}
     .status{display:inline-block;margin:0 0 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--muted)}
-    .status.service{border-color:#465400;color:var(--lime)}
+    .status.service{border-color:rgba(184,138,46,.55);color:var(--lime)}
     .status.dev{border-style:dashed}
     .key{max-width:70ch;color:var(--body);font-size:15px;line-height:1.6}
-    .notice{margin-top:28px;border:1px solid var(--line);border-left:3px solid var(--lime);background:var(--panel);padding:22px 24px}
+    .notice{margin-top:28px;border:1px solid var(--line);border-left:3px solid #b88a2e;border-radius:16px;background:var(--panel);padding:22px 24px}
     .notice p{margin:0;color:var(--body);font-size:16px;line-height:1.65}
     .list-label{margin:16px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
     .card ul{margin:8px 0 0;padding-left:1.15em;color:var(--body)}
@@ -105,32 +101,31 @@
     .timeline{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
     .step{margin:0;min-width:0;display:flex;flex-direction:column}
     .step-rail{position:relative;height:28px;margin:0 0 14px}
-    .step-rail::before{content:"";position:absolute;top:13px;left:0;right:0;height:1px;background:#465400}
+    .step-rail::before{content:"";position:absolute;top:13px;left:0;right:0;height:1px;background:rgba(184,138,46,.55)}
     .step:first-child .step-rail::before{left:8px}
     .step:last-child .step-rail::before{right:calc(100% - 46px)}
-    .step-no{position:relative;z-index:1;display:inline-grid;place-items:center;min-width:36px;height:28px;padding:0 8px;background:#0c0c0c;color:var(--lime);border:1px solid #465400;font-size:11px;letter-spacing:.14em}
+    .step-no{position:relative;z-index:1;display:inline-grid;place-items:center;min-width:36px;height:28px;padding:0 8px;background:#fff;color:var(--lime);border:1px solid rgba(184,138,46,.55);font-size:11px;letter-spacing:.14em}
     .step-body{border:1px solid var(--line);background:var(--panel);padding:22px 18px 24px;margin-right:14px;height:100%}
     .step:last-child .step-body{margin-right:0}
-    .step-body:hover{border-color:#465400}
+    .step-body:hover{border-color:rgba(184,138,46,.55)}
     .step h3{font-size:22px}
     .step p{margin:0;color:var(--body);font-size:15px;line-height:1.6}
     .scope{margin:28px 0 0;max-width:74ch;color:var(--muted);font-size:14px;line-height:1.6}
     .workflow-cta .lead-box h2{max-width:16em}
     .lead{padding:84px 0 96px}
-    .lead-box{border:1px solid var(--line);border-left:3px solid var(--lime);background:var(--panel);padding:32px}
+    .lead-box{border:1px solid var(--line);border-left:3px solid #b88a2e;border-radius:16px;background:var(--panel);padding:32px}
     .form-note{color:var(--muted);font-size:14px;line-height:1.6;max-width:68ch;letter-spacing:0;text-transform:none}
     .inquiry-form{display:grid;gap:14px;margin-top:22px;max-width:720px}
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .inquiry-form label{display:grid;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .inquiry-form input,.inquiry-form select,.inquiry-form textarea{width:100%;background:#10100f;border:1px solid var(--line);color:var(--ink);padding:13px 14px;font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+    .inquiry-form input,.inquiry-form select,.inquiry-form textarea{width:100%;background:#fbfaf7;border:1px solid var(--line);color:var(--ink);padding:13px 14px;font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
     .inquiry-form textarea{min-height:140px;resize:vertical}
     .inquiry-form .btn{justify-self:start}
     .form-status{min-height:1.4em;margin:0;color:var(--lime);font-size:14px;letter-spacing:0;text-transform:none}
     .optional{letter-spacing:.08em}
-    footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
     .foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;align-items:center}
     .member{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:0;max-width:460px;text-decoration:none;color:var(--ink)}
-    .member img{width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(198,240,0,.35)}
+    .member img{width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(184,138,46,.45)}
     .member small,.foot small{display:block;margin-top:6px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
     a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
     @media (prefers-reduced-motion:no-preference){
@@ -140,7 +135,7 @@
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
     }
-    .card:hover{border-color:#465400}
+    .card:hover{border-color:rgba(184,138,46,.55)}
     @keyframes march{to{stroke-dashoffset:-220}}
     @media (max-width:980px){
       .hero-grid,.form-row{grid-template-columns:1fr}
@@ -150,7 +145,7 @@
       .step-rail{height:auto;margin:0 0 14px}
       .step-rail::before{display:none}
       .step-body{border:0;background:transparent;padding:0;margin:0;height:auto}
-      .step:hover{border-color:#465400}
+      .step:hover{border-color:rgba(184,138,46,.55)}
     }
     @media (max-width:640px){
       .cards{grid-template-columns:1fr}
@@ -158,33 +153,46 @@
       .lead-box{padding:22px}
       .section,.lead{padding:64px 0}
     }
-  </style>
+  
+    .hero{background:radial-gradient(ellipse 60% 70% at 80% 10%,rgba(243,220,156,.35),transparent 70%)}
+    .plate{border-radius:18px;overflow:hidden;background:#fff}
+    .step-body,.lead-box{border-radius:16px}
+    .inquiry-form input,.inquiry-form select,.inquiry-form textarea{border-radius:10px}
+    .tagline{color:#8a6418}
+</style>
+<link rel="icon" type="image/png" href="/media/sas-mark-gold.png">
+<link rel="preload" href="/media/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="bar">
-    <div class="barin">
-      <a class="mark" href="../index.html"><span class="dot" aria-hidden="true"></span> Subtract Architect Studios</a>
-      <a href="https://joaoslist.com" target="_blank" rel="noopener noreferrer" title="João's List official member"><img class="seal" src="../media/joaos-list-official-member.jpg" alt="João's List official member, Portuguese Business Network" width="36" height="36"></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="../index.html">Software</a>
-        <a href="../library/">Systems Library</a>
-        <a href="./" aria-current="page">Property Protection</a>
-        <a href="https://github.com/michaelchaves-dev" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a>
-        <a href="#assessment">Contact</a>
-      </nav>
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Subtract Architect Studios home">
+      <img src="/media/sas-mark-gold.png" alt="" width="300" height="350">
+      <span class="wm"><b>SAS</b><span>SUBTRACT ARCHITECT STUDIOS&trade;</span></span>
+    </a>
+    <div class="links">
+      <a href="/#approach">Approach</a>
+      <a href="/#services">Services</a>
+      <a href="/#post-quantum">Post-Quantum</a>
+      <a href="/#work">Work</a>
+      <a href="/#methods">Methods</a>
+      <a href="/library/">Library</a>
+      <a href="/#founder">About</a>
     </div>
-  </header>
-  <main id="content">
+    <a class="cta" href="https://calendly.com/michaelfchaves/15-min-compliance-scan" target="_blank" rel="noopener noreferrer">Book a consultation</a>
+  </nav>
+</header>
+  <main id="main"><span id="content"></span>
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <p class="kicker">Property protection · Intelligence by Subtraction</p>
+          <p class="kicker">Property protection · Intelligence by Subtraction™</p>
           <h1>Protect Your Properties. <span>Prevent Expensive Problems.</span></h1>
           <p class="tagline">Prevent. Protect. Preserve. Profit.</p>
           <p class="lede">Property maintenance should be proactive, not reactive.</p>
-          <p class="lede">Subtract Architect Studios helps property owners and managers identify potential problems, document building conditions, and coordinate preventative maintenance before small concerns develop into costly repairs.</p>
+          <p class="lede">Subtract Architect Studios™ helps property owners and managers identify potential problems, document building conditions, and coordinate preventative maintenance before small concerns develop into costly repairs.</p>
           <p class="lede">Our approach combines practical property inspection experience with modern technology designed to simplify property operations.</p>
           <div class="hero-actions">
             <a class="btn" href="../?need=property-protection#work-with-us">Request a Property Assessment</a>
@@ -203,8 +211,8 @@
         </div>
         <figure class="plate">
           <svg viewBox="0 0 640 640" aria-hidden="true">
-            <rect width="640" height="640" fill="#11110f"/>
-            <g fill="none" stroke="#e8e4dc" stroke-width="1.6">
+            <rect width="640" height="640" fill="#fbf8f0"/>
+            <g fill="none" stroke="#1f2a3d" stroke-width="1.6">
               <path d="M78 168 L230 86 L382 168"/>
               <path d="M104 168 V520 H356 V168"/>
               <path d="M104 286 H356 M104 404 H356"/>
@@ -214,12 +222,12 @@
               <path d="M214 452 H270 V520 H214 Z"/>
               <path d="M64 520 H420"/>
             </g>
-            <g fill="none" stroke="#c6f000" stroke-width="1.6" class="draw">
+            <g fill="none" stroke="#b88a2e" stroke-width="1.6" class="draw">
               <path d="M320 214 H456"/>
               <path d="M248 344 H456"/>
               <path d="M184 520 H456"/>
             </g>
-            <g fill="#c6f000" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="1.6">
+            <g fill="#b88a2e" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="1.6">
               <text x="468" y="218">ENTRY</text>
               <text x="468" y="348">MAINTENANCE</text>
               <text x="468" y="524">MOISTURE</text>
@@ -282,7 +290,7 @@
       <div class="wrap">
         <p class="idx">[02] / The approach</p>
         <h2>A Smarter Approach to Property Protection.</h2>
-        <p class="lede">Subtract Architect Studios combines practical inspection services, organized reporting, and technology-enabled workflows to help property managers maintain better visibility into their properties.</p>
+        <p class="lede">Subtract Architect Studios™ combines practical inspection services, organized reporting, and technology-enabled workflows to help property managers maintain better visibility into their properties.</p>
         <p class="key">The first four items are services. Administrative automation and monitoring are software capabilities still in development. A badge marks the difference. Nothing on this page is a claim that a software product is already deployed.</p>
         <div class="cards">
           <article class="card">
@@ -453,7 +461,7 @@
         <div class="lead-box">
           <p class="idx">[06] / Next step</p>
           <h2 id="inspection-cta-title">Know What Needs Attention Before It Becomes an Emergency.</h2>
-          <p class="lede">Request an assessment to talk through the property, or review the technology Subtract Architect Studios is developing alongside the inspection service.</p>
+          <p class="lede">Request an assessment to talk through the property, or review the technology Subtract Architect Studios™ is developing alongside the inspection service.</p>
           <div class="lead-actions">
             <a class="btn" href="../?need=property-protection#work-with-us">Request a Property Assessment</a>
             <a class="btn ghost" href="#technology">Explore Property Management Technology</a>
@@ -467,9 +475,9 @@
         <p class="idx">[07] / Studio technology</p>
         <h2>Property Experience Meets Intelligent Technology.</h2>
         <p class="lede">Property management involves more than inspecting buildings. It requires communication, scheduling, documentation, vendor coordination, and timely decisions.</p>
-        <p class="lede">Subtract Architect Studios is developing integrated tools to help simplify these responsibilities.</p>
+        <p class="lede">Subtract Architect Studios™ is developing integrated tools to help simplify these responsibilities.</p>
         <div class="notice">
-          <p>Availability depends on the development and deployment status of each capability. MarciAi, Horus_Eye, and bellaOS are not presented here as a finished or fully deployed property platform. Inspection and coordination work can proceed as a service while those tools continue in development.</p>
+          <p>Availability depends on the development and deployment status of each capability. MarciAi, Horus_Eye, and bellaOS™ are not presented here as a finished or fully deployed property platform. Inspection and coordination work can proceed as a service while those tools continue in development.</p>
         </div>
         <div class="cards">
           <article class="card">
@@ -499,7 +507,7 @@
           </article>
           <article class="card">
             <p class="status dev">In development</p>
-            <h3>bellaOS</h3>
+            <h3>bellaOS™</h3>
             <p>Intelligent workflow orchestration and optimization.</p>
             <p class="list-label">Potential applications</p>
             <ul>
@@ -508,10 +516,10 @@
               <li>Process optimization</li>
               <li>Governance and operational controls</li>
             </ul>
-            <p class="repo-link"><a href="https://github.com/michaelchaves-dev/bellaOS" target="_blank" rel="noopener noreferrer">bellaOS public repository <span class="sr-only">(opens in a new tab)</span></a></p>
+            <p class="repo-link"><a href="https://github.com/michaelchaves-dev/bellaOS" target="_blank" rel="noopener noreferrer">bellaOS™ public repository <span class="sr-only">(opens in a new tab)</span></a></p>
           </article>
         </div>
-        <p class="crosslink">Software programs and human approval gates are on the <a href="../index.html">studio homepage</a>. Related public work sits in the <a href="../library/#applied-business-operations">Applied Business &amp; Operations</a> section of the Systems Library. Private repository names stay on that page and are not linked from here.</p>
+        <p class="crosslink">Software programs and human approval gates are on the <a href="/">studio homepage</a>. Related public work sits in the <a href="../library/#applied-business-operations">Applied Business &amp; Operations</a> section of the Systems Library™. Private repository names stay on that page and are not linked from here.</p>
       </div>
     </section>
 
@@ -576,14 +584,21 @@
     </section>
   </main>
   <footer>
-    <div class="wrap foot">
-      <span>Subtract Architect Studios · Concord, New Hampshire</span>
-      <a class="member" href="https://joaoslist.com" target="_blank" rel="noopener noreferrer">
-        <img src="../media/joaos-list-official-member.jpg" alt="João's List official member badge" width="78" height="78">
-        <span>Official member<small>João's List · Portuguese Business Network</small></span>
-      </a>
-      <span><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a> · <a href="../library/">Systems Library</a> · <a href="https://github.com/michaelchaves-dev" target="_blank" rel="noopener noreferrer">GitHub</a><small>Intelligence by subtraction</small></span>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/" aria-label="Subtract Architect Studios home"><img src="/media/sas-mark-gold.png" alt="" width="300" height="350"><span class="wm"><b>SAS</b><span>SUBTRACT ARCHITECT STUDIOS&trade;</span></span></a>
+        <p style="margin:14px 0 0">Intelligence by Subtraction™.<br>Concord, New Hampshire</p>
+      </div>
+      <div><h4>Explore</h4><div class="list"><a href="/#approach">Approach</a><a href="/#services">Services</a><a href="/#post-quantum">Post-Quantum</a><a href="/#work">Work</a><a href="/#research">Research</a><a href="/library/">Systems Library™</a><a href="/property-protection/">Property Protection</a></div></div>
+      <div><h4>Publications and learning</h4><div class="list"><a href="https://subtractionarchitect.substack.com" target="_blank" rel="noopener">AI Without the Freakout™</a><a href="/#learn">The Sentinel Ledger™</a><a href="/#learn">The Hope Ledger™</a><a href="https://techwhenyoureready.com" target="_blank" rel="noopener">Tech When You're Ready™</a><a href="https://aiinferencemarket.com" target="_blank" rel="noopener">AIInferenceMarket.com</a><a href="https://joaoslist.com" target="_blank" rel="noopener noreferrer">João's List member</a></div></div>
+      <div><h4>Contact</h4><div class="list"><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a><a href="tel:+16172300760">617-230-0760</a><a href="https://calendly.com/michaelfchaves/15-min-compliance-scan" target="_blank" rel="noopener noreferrer">Book a private consultation</a></div></div>
     </div>
-  </footer>
+    <div class="legal">
+      <p>&copy; 2026 Michael F. Chaves / Subtract Architect Studios™. All rights reserved. All content, software, methods and designs on this site are original works of Subtract Architect Studios™.</p>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/site-index/">Site index</a><a href="/sitemap.xml">XML sitemap</a></nav>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
