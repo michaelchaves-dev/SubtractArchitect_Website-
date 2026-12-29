@@ -21,3 +21,4 @@ service-account*.json
 .DS_Store
 sbom.cdx.json
 npm-debug.log*
+__pycache__/

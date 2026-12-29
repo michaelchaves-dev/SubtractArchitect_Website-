@@ -2,7 +2,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from marks import mark
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAL = 'https://calendly.com/michaelfchaves/15-min-compliance-scan'
+CAL = 'https://calendly.com/michaelfchaves/subtract-architect-studios-30-minute-fit-call'
 
 HEADER = '''<header class="bar">
   <nav class="wrap" aria-label="Primary">
@@ -32,7 +32,7 @@ FOOTER = '''<footer>
       </div>
       <div><h4>Explore</h4><div class="list"><a href="/#approach">Approach</a><a href="/#services">Services</a><a href="/#post-quantum">Post-Quantum</a><a href="/#work">Work</a><a href="/#research">Research</a><a href="/library/">Systems Library</a><a href="/property-protection/">Property Protection</a></div></div>
       <div><h4>Publications and learning</h4><div class="list"><a href="https://subtractionarchitect.substack.com" target="_blank" rel="noopener">AI Without the Freakout</a><a href="/#learn">The Sentinel Ledger</a><a href="/#learn">The Hope Ledger</a><a href="https://techwhenyoureready.com" target="_blank" rel="noopener">Tech When You're Ready</a><a href="https://aiinferencemarket.com" target="_blank" rel="noopener">AIInferenceMarket.com</a><a href="https://joaoslist.com" target="_blank" rel="noopener noreferrer">João's List member</a></div></div>
-      <div><h4>Contact</h4><div class="list"><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a><a href="tel:+16172300760">617-230-0760</a><a href="%s" target="_blank" rel="noopener noreferrer">Book a private consultation</a></div></div>
+      <div><h4>Contact</h4><div class="list"><a href="mailto:Michael@SubtractArchitect.com">Michael@SubtractArchitect.com</a><a href="tel:+16172300760">617-230-0760</a><a href="%s" target="_blank" rel="noopener noreferrer">Book a 30-minute fit call</a></div></div>
     </div>
     <div class="legal">
       <p>&copy; 2026 Michael F. Chaves / Subtract Architect Studios. All rights reserved. All content, software, methods and designs on this site are original works of Subtract Architect Studios.</p>
@@ -144,7 +144,7 @@ INDEX = '''<section class="page-hero"><div class="wrap">
   <section><h2>Start here</h2><ul>
     <li><a href="/">Home</a><small>Intelligence by Subtraction</small></li>
     <li><a href="/#approach">The private engagement</a><small>Consult, assess, build, support</small></li>
-    <li><a href="%s" target="_blank" rel="noopener noreferrer">Book a private consultation</a><small>15 minutes with Michael</small></li>
+    <li><a href="%s" target="_blank" rel="noopener noreferrer">Book a 30-minute fit call</a><small>30 minutes with Michael</small></li>
     <li><a href="/#contact">Send a request</a><small>Reply within 2 business days</small></li>
     <li><a href="/#faq">Common questions</a></li>
   </ul></section>
