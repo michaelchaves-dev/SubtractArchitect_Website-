@@ -18,13 +18,17 @@ import { put } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 
 const services = new Map([
-  ["post-quantum-readiness", "Free Post-Quantum Readiness Scan"],
+  ["post-quantum-readiness", "Post-Quantum Readiness Review"],
   ["tri-two-evidence", "Tri-Two Evidence Assessment"],
-  ["ai-efficiency", "Free AI Efficiency Scan"],
+  ["ai-efficiency", "AI Efficiency Review"],
+  ["router", "SubtracToken Router access"],
+  ["training", "AI training for a team"],
   ["consulting", "Consulting"],
   ["robotics", "Robotics & Maintenance"],
   ["work-with-us", "Work With Us"],
   ["property-protection", "Property Protection"],
+  ["newsletter", "Newsletters"],
+  ["pro-bono", "Pro bono or community project"],
 ]);
 
 // Extra fields each form may send: [field, label, maxLength, multi]
@@ -33,6 +37,10 @@ const extras = {
   "post-quantum-readiness": [phone, ["industry", "Industry", 80], ["scope", "Scope", 80, true]],
   "tri-two-evidence": [phone, ["role", "Role", 120], ["system", "AI system", 200], ["volume", "Decisions per month", 40]],
   "ai-efficiency": [phone, ["team_size", "Team size", 40], ["ai_spend", "Monthly AI spend", 40], ["tools", "Tools", 200]],
+  "router": [phone, ["ai_spend", "Monthly AI spend", 40]],
+  "training": [phone, ["team_size", "Team size", 40]],
+  "newsletter": [phone],
+  "pro-bono": [phone],
   "consulting": [phone, ["interest", "Interests", 60, true], ["timeline", "Timeline", 40], ["budget", "Budget", 40]],
   "robotics": [phone, ["service_needed", "Service needed", 60, true], ["units", "Units", 200], ["location", "Location", 120], ["urgency", "Urgency", 40]],
   "work-with-us": [phone],
