@@ -6,7 +6,7 @@ os.chdir(HERE)
 R=os.path.dirname(HERE)
 f=open('form.js').read()
 tpl=open('index.tpl.html').read()
-items=["AI Efficiency Review","Post-Quantum Readiness Review","Human is the loop","Negative Step Zero","Masquerade Party Protocol","SubtracToken Router","AIM","TriTwo","Quantum Subtraction Theory","PQC Lab","Tech When You're Ready","AI Without the Freakout","The Sentinel Ledger","The Hope Ledger","Robotics field support","CARE for JAJJA","Maine Revitalization Initiative"]
+items=["AI Efficiency Review","Post-Quantum Readiness Review","Human is the loop","Negative Step Zero","Masquerade Party Protocol","SubtracToken Router","AIM","DAR","MarciAi","Tri-Two","RelAi Race","Post-Quantum Security","Quantum Subtraction Theory","PQC Lab","Tech When You're Ready","AI Without the Freakout","The Sentinel Ledger","The Hope Ledger","Robotics field support","CARE for JAJJA","Maine Revitalization Initiative"]
 one=''.join(f'<span><b>&#9670;</b> {i.replace(chr(39),"&#39;")}</span>' for i in items)
 tpl=tpl.replace('__TICKER__',one+one)
 tpl=tpl.replace("Our post-quantum cryptography lab checks SAS code against NIST's post-quantum standards every morning.","Our post-quantum cryptography lab runs automated checks across SAS code repositories every morning.")
