@@ -1,6 +1,6 @@
 """Record Bella's scripted lines with ElevenLabs (run by .github/workflows/bella-voice.yml).
 
-Needs the repository secret ELEVENLABS_API_KEY. Records only lines that have no file yet in
+Needs the repository secret ELEVENLABS_API_KEY (added by Michael, Dec 29). Records only lines that have no file yet in
 media/bella, so a rerun costs nothing unless a line changed. Voice: Iona (Scottish, warm).
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
