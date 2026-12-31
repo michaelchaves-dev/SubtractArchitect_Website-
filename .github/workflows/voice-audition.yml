@@ -3,10 +3,10 @@ name: voice-audition
 on:
   push:
     branches: ["audition/**"]
-    paths: [".github/voice-audition/**", ".github/workflows/voice-audition.yml"]
+    paths: [".github/voice-audition/*.py", ".github/workflows/voice-audition.yml"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audition:
@@ -20,9 +20,13 @@ jobs:
           OUT_DIR: audition-out
           MAX_TTS: "7"
         run: python3 .github/voice-audition/audition.py
-      - uses: actions/upload-artifact@v4
+      - name: Commit the clips to this audition branch only
         if: always()
-        with:
-          name: marci-voice-audition
-          path: audition-out
-          retention-days: 14
+        run: |
+          mkdir -p .github/voice-audition/out && cp -r audition-out/. .github/voice-audition/out/
+          git add .github/voice-audition/out
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "audition: clips [skip ci]"
+          git push

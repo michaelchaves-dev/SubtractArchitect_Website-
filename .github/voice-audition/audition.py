@@ -26,9 +26,12 @@ def req(method, path, body=None, raw=False, extra=None):
         b = resp.read()
     return b if raw else json.loads(b or b'{}')
 
-def search(accent, age):
-    q = urllib.parse.urlencode({'page_size': 50, 'gender': 'female', 'accent': accent, 'age': age,
-                                'language': 'en', 'sort': 'cloned_by_count'})
+def search(accent=None, age=None, term=None):
+    p = {'page_size': 50, 'gender': 'female', 'sort': 'cloned_by_count'}
+    if accent: p['accent'] = accent
+    if age: p['age'] = age
+    if term: p['search'] = term
+    q = urllib.parse.urlencode(p)
     try:
         return req('GET', '/v1/shared-voices?' + q).get('voices', [])
     except urllib.error.HTTPError as e:
@@ -50,15 +53,24 @@ def main():
     os.makedirs(os.path.join(OUT, 'previews'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'greeting'), exist_ok=True)
     seen, cands = set(), []
+    queries = []
     for accent in ('scottish', 'irish'):
-        for age in ('old', 'middle_aged'):
-            for v in search(accent, age):
-                if v['voice_id'] in seen:
-                    continue
-                seen.add(v['voice_id'])
-                v['_accent'] = accent
-                v['_score'] = score(v)
-                cands.append(v)
+        queries += [dict(accent=accent, age='old'), dict(accent=accent, age='middle_aged'), dict(accent=accent)]
+        for t in ('older', 'grandmother', 'mature', 'elderly', 'calm', 'soothing'):
+            queries.append(dict(term=f'{accent} {t}'))
+    for qd in queries:
+        for v in search(**qd):
+            if v['voice_id'] in seen:
+                continue
+            text = ' '.join(str(v.get(k) or '') for k in ('name', 'accent', 'description', 'descriptive')).lower()
+            acc = 'scottish' if 'scot' in text else 'irish' if 'irish' in text or 'ireland' in text else None
+            other = any(w in text for w in ('german', 'japanese', 'american', 'australian', 'french', 'spanish', 'indian'))
+            if not acc or other:
+                continue
+            seen.add(v['voice_id'])
+            v['_accent'] = acc
+            v['_score'] = score(v)
+            cands.append(v)
     keep = ['name', 'voice_id', 'public_owner_id', 'accent', 'age', 'gender', 'use_case', 'description',
             'descriptive', 'cloned_by_count', 'usage_character_count_1y', 'free_users_allowed', 'rate',
             'notice_period', 'category', 'preview_url', 'verified_languages']
@@ -67,6 +79,8 @@ def main():
         json.dump([{**{k: v.get(k) for k in keep}, 'search_accent': v['_accent'], 'score': v['_score']}
                    for v in cands], f, indent=1, default=str)
     print(f'{len(cands)} candidates')
+    for v in cands[:40]:
+        print(f"  cand | {v['_accent']} | {v.get('age')} | {v.get('name')} | {v.get('use_case')} | clones {v.get('cloned_by_count')} | score {v['_score']} | {str(v.get('description'))[:120]}")
     # shortlist: best 3 Scottish + best 3 Irish (Iona excluded; she is recorded separately as the baseline)
     short = []
     for accent in ('scottish', 'irish'):
