@@ -1,0 +1,25 @@
+{
+ "greeting": "Hi, welcome to Subtract Architect Studios. I'm Marci, your AI assistant. Take your time, and tell me what you're looking for.",
+ "results": [
+  {
+   "clip": "07-scottish-Anna",
+   "voice_id": "uNrshbzdyxF1WMdteTyB",
+   "status": "ok"
+  },
+  {
+   "clip": "08-irish-Beckie",
+   "voice_id": "SpA6eNczAK7oucJPiPpw",
+   "status": "ok"
+  },
+  {
+   "clip": "09-irish-Colleen",
+   "voice_id": "1OYA2kgM85gF2eGN8HEp",
+   "status": "ok"
+  },
+  {
+   "clip": "10-irish-Clare",
+   "voice_id": "3Q0HiHNecynsdqicntLT",
+   "status": "ok"
+  }
+ ]
+}
