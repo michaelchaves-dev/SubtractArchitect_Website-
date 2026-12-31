@@ -1,0 +1,28 @@
+name: voice-audition
+
+on:
+  push:
+    branches: ["audition/**"]
+    paths: [".github/voice-audition/**", ".github/workflows/voice-audition.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search the voice library and record the Marci greeting
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OUT_DIR: audition-out
+          MAX_TTS: "7"
+        run: python3 .github/voice-audition/audition.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marci-voice-audition
+          path: audition-out
+          retention-days: 14
