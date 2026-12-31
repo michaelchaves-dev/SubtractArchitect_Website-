@@ -54,10 +54,16 @@ def picks():
         return False
     os.makedirs(os.path.join(OUT, 'greeting'), exist_ok=True)
     rows = [l.strip().split('|') for l in open(path) if l.strip() and not l.startswith('#')]
+    text = os.environ.get('PICK_TEXT') or GREETING
+    models = ('eleven_v4', 'eleven_v3', 'eleven_multilingual_v2')
     results = []
-    for n, (name, vid, acc) in enumerate(rows[:MAX_TTS], start=int(os.environ.get('PICK_START', '7'))):
-        clip = f"{n:02d}-{acc}-{slug(name)}"
-        status = tts(clip, vid)
+    for n, row in enumerate(rows[:MAX_TTS], start=int(os.environ.get('PICK_START', '7'))):
+        name, vid, acc = row[:3]
+        stab = float(row[3]) if len(row) > 3 else 0.6
+        style = float(row[4]) if len(row) > 4 else 0.15
+        clip = f"{n:02d}-{acc}-{slug(name)}-s{int(stab*100)}"
+        status = tts(clip, vid, text, models, {'stability': stab, 'similarity_boost': 0.75, 'style': style,
+                                               'use_speaker_boost': True})
         results.append({'clip': clip, 'voice_id': vid, 'status': status})
         print(f'{clip}: {status}')
         time.sleep(0.5)
@@ -136,12 +142,14 @@ def main():
     with open(os.path.join(OUT, 'results.json'), 'w') as f:
         json.dump({'greeting': GREETING, 'results': results}, f, indent=1)
 
-def tts(name, vid):
-    for model in ('eleven_multilingual_v2', 'eleven_turbo_v2_5'):
+def tts(name, vid, text=None, models=('eleven_multilingual_v2', 'eleven_turbo_v2_5'), settings=None):
+    last = 'no model tried'
+    for model in models:
         try:
             audio = req('POST', f'/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
-                        {'text': GREETING, 'model_id': model,
-                         'voice_settings': {'stability': 0.6, 'similarity_boost': 0.75, 'style': 0.15}}, raw=True)
+                        {'text': text or GREETING, 'model_id': model,
+                         'voice_settings': settings or {'stability': 0.6, 'similarity_boost': 0.75, 'style': 0.15}}, raw=True)
+            print(f'   {name}: recorded with {model}')
             with open(os.path.join(OUT, 'greeting', name + '.mp3'), 'wb') as f:
                 f.write(audio)
             return 'ok'

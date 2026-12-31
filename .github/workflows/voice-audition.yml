@@ -19,6 +19,8 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           OUT_DIR: audition-out
           MAX_TTS: "7"
+          PICK_START: "11"
+          PICK_TEXT: "Hi, welcome to Subtract Architect Studios. I'm Marci, your AI assistant. Take your time, there's no rush at all. Tell me what you're looking for, and we'll sort it out together."
         run: python3 .github/voice-audition/audition.py
       - name: Commit the clips to this audition branch only
         if: always()

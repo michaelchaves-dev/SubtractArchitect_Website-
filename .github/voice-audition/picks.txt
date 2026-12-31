@@ -1,5 +1,5 @@
-# Round 2: older-sounding voices the search ranked lower (name|voice_id|accent)
-Anna|uNrshbzdyxF1WMdteTyB|scottish
-Beckie|SpA6eNczAK7oucJPiPpw|irish
-Colleen|1OYA2kgM85gF2eGN8HEp|irish
-Clare|3Q0HiHNecynsdqicntLT|irish
+# Round 3: same longer line, newest model, looser stability for natural pauses and cadence (name|voice_id|accent|stability|style)
+Beckie natural|SpA6eNczAK7oucJPiPpw|irish|0.40|0.30
+Beckie calm|SpA6eNczAK7oucJPiPpw|irish|0.55|0.20
+Isla natural|h8eW5xfRUGVJrZhAFxqK|scottish|0.40|0.30
+Iona natural|r3jX8PdCqoCV8ddsyMEg|scottish|0.40|0.30
