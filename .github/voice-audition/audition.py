@@ -47,9 +47,29 @@ def score(v):
         s += 1
     return round(s, 2)
 
+def picks():
+    """Extra round: record only the voices named in picks.txt (name|voice_id|accent per line)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'picks.txt')
+    if not os.path.exists(path):
+        return False
+    os.makedirs(os.path.join(OUT, 'greeting'), exist_ok=True)
+    rows = [l.strip().split('|') for l in open(path) if l.strip() and not l.startswith('#')]
+    results = []
+    for n, (name, vid, acc) in enumerate(rows[:MAX_TTS], start=int(os.environ.get('PICK_START', '7'))):
+        clip = f"{n:02d}-{acc}-{slug(name)}"
+        status = tts(clip, vid)
+        results.append({'clip': clip, 'voice_id': vid, 'status': status})
+        print(f'{clip}: {status}')
+        time.sleep(0.5)
+    with open(os.path.join(OUT, 'results-picks.json'), 'w') as f:
+        json.dump({'greeting': GREETING, 'results': results}, f, indent=1)
+    return True
+
 def main():
     if not KEY:
         sys.exit('ELEVENLABS_API_KEY is not set')
+    if picks():
+        return
     os.makedirs(os.path.join(OUT, 'previews'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'greeting'), exist_ok=True)
     seen, cands = set(), []

@@ -3,7 +3,7 @@ name: voice-audition
 on:
   push:
     branches: ["audition/**"]
-    paths: [".github/voice-audition/*.py", ".github/workflows/voice-audition.yml"]
+    paths: [".github/voice-audition/*.py", ".github/voice-audition/picks.txt", ".github/workflows/voice-audition.yml"]
 
 permissions:
   contents: write

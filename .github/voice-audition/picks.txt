@@ -1,0 +1,5 @@
+# Round 2: older-sounding voices the search ranked lower (name|voice_id|accent)
+Anna|uNrshbzdyxF1WMdteTyB|scottish
+Beckie|SpA6eNczAK7oucJPiPpw|irish
+Colleen|1OYA2kgM85gF2eGN8HEp|irish
+Clare|3Q0HiHNecynsdqicntLT|irish
