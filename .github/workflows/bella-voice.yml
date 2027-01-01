@@ -7,7 +7,7 @@ on:
     paths: ["site-src/steward.js", "site-src/bella_*.py", ".github/workflows/bella-voice.yml"]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: bella-voice-${{ github.ref }}
@@ -16,9 +16,12 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.ref }}
       - name: Record any lines that have no audio yet
@@ -26,14 +29,28 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 site-src/bella_record.py
       - name: Rebuild the site and commit the recordings
+        id: commit
         run: |
           python3 site-src/build.py
           python3 site-src/pages.py
           python3 site-src/marks.py
           mkdir -p media/bella
           git add media/bella index.html
-          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          if git diff --cached --quiet; then echo "Nothing new."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Bella: add recorded lines"
-          git push
+      - name: Open a pull request with the recordings
+        id: open_pr
+        if: steps.commit.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          branch: bot/bella-voice-recordings
+          delete-branch: true
+          base: main
+          title: "Bella: add recorded lines"
+          commit-message: "Bella: add recorded lines"
+          body: |
+            Recorded Bella lines and the rebuilt site, produced by the bella-voice workflow.
+            Opened as a pull request so main only changes through review and merge.
