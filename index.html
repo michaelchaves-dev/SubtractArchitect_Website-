@@ -756,7 +756,7 @@ main{position:relative}
   var log = document.getElementById('stLog'), quick = document.getElementById('stQuick');
   var form = document.getElementById('stForm'), text = document.getElementById('stText');
   var av = document.getElementById('stAvatar'), voiceBtn = document.getElementById('stVoice');
-  var KEY = 'sasSteward', DELAY = 75000, started = false, voiceOn = false;
+  var KEY = 'sasSteward', DELAY = 20000, started = false, voiceOn = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function store(k, v){ try { if (v === undefined) return sessionStorage.getItem(KEY + k); sessionStorage.setItem(KEY + k, v); } catch(e){ return null; } }
 
@@ -900,14 +900,16 @@ main{position:relative}
     text.value = ''; add('me', q); answer(match(q));
   });
 
-  // Invite after about 75 seconds, once per visit, and never while someone is typing in the request form.
+  // Invite after about 20 seconds, once per visit, and never while someone is typing in the request form.
+  // Adding ?bella to the address opens her straight away, even after she was closed (handy for testing).
   function invite(tries){
     if (store('') === 'closed' || started) return;
     var a = document.activeElement;
     if (a && a.closest && a.closest('#request') && tries < 4) { setTimeout(function(){ invite(tries + 1); }, 20000); return; }
     open(false);
   }
-  if (store('') !== 'closed') setTimeout(function(){ invite(0); }, DELAY);
+  if (/[?&]bella\b/.test(location.search) || location.hash === '#bella') { store('', ''); setTimeout(function(){ open(false); }, 400); }
+  else if (store('') !== 'closed') setTimeout(function(){ invite(0); }, DELAY);
 
   window.SASSteward = {
     open: function(){ open(true); }, close: function(){ close(true); },
