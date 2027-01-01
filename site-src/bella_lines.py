@@ -21,8 +21,12 @@ def lines():
                 out.append(t)
     return out
 
+# Changing the voice or its settings? Change VOICE_TAG too: every line then gets a new file name,
+# the recorder records them all, and the old files are removed once the new ones exist.
+VOICE_TAG = 'isla-v4-s40'
+
 def line_id(text):
-    return 'b-' + hashlib.sha256(text.encode('utf-8')).hexdigest()[:12]
+    return 'b-' + hashlib.sha256((VOICE_TAG + '\n' + text).encode('utf-8')).hexdigest()[:12]
 
 def manifest():
     m = {}
